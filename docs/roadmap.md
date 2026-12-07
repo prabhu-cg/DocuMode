@@ -17,8 +17,9 @@ Proposed. Only Phase 0 has been specified by the product owner.
 ## Before Phase 1
 
 - [x] Typography confirmed: Newsreader headlines.
-- [ ] Create a Supabase project and apply the migrations.
-- [ ] Create the GitHub repository and confirm CI passes.
+- [ ] Index the foreign keys flagged by the Supabase performance advisor (new migration).
+- [x] Supabase project created and migrations applied.
+- [x] GitHub repository created and CI passing.
 
 ## Open product decisions
 

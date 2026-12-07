@@ -1,8 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getPublicEnv, isSupabaseConfigured } from "@/lib/env/public";
+import type { Database } from "@/lib/supabase/database.types";
 
 /** Refreshes the auth cookie. This is not an authorisation check. */
+
 export async function refreshSession(
   request: NextRequest,
   requestHeaders: Headers,
@@ -11,7 +13,7 @@ export async function refreshSession(
   if (!isSupabaseConfigured()) return response;
 
   const env = getPublicEnv();
-  const supabase = createServerClient(
+  const supabase = createServerClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {

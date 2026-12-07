@@ -5,3 +5,7 @@ next-env.d.ts
 playwright-report
 test-results
 coverage
+supabase/config.jsonc
+supabase/.temp
+.impeccable
+src/lib/supabase/database.types.ts

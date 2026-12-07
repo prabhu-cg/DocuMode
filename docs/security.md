@@ -14,7 +14,11 @@ into a feature (there are no features). **Planned** = not built.
 ## Workspace isolation (Done, against PGlite)
 
 RLS on every table, anonymous access revoked, column-level update grants, composite tenant
-foreign keys, immutable `workspace_id`. Verify again on real Supabase and run its security advisor.
+foreign keys, immutable `workspace_id`. Migrations were applied to the hosted
+project on 7 December 2026 and its advisors run. Two findings are intentional:
+`create_workspace` is a `SECURITY DEFINER` function that signed-in users may call, and
+`private.rate_limits` has RLS with no policy (server only). Isolation behaviour has not been
+tested against the hosted project.
 
 ## Service-role key (Done)
 

@@ -11,10 +11,12 @@ Turns design-system source files into structured, editable documentation. _Worki
 
 ## Quick start
 
+The app runs at http://localhost:3000. `.env.local` is optional until you use auth or data.
+
 ```bash
 npm install
-cp .env.example .env.local   # optional until you use auth or data
-npm run dev                  # http://localhost:3000
+cp .env.example .env.local
+npm run dev
 ```
 
 ## Scripts
@@ -46,19 +48,27 @@ so rotate it.
 
 Migrations are in `supabase/migrations/`.
 
+These commands are for Supabase CLI 3.x, which **targets the local database by default**. Without
+`--remote`, they try `127.0.0.1:54322` and fail with `ECONNREFUSED` unless a local stack is running.
+
+Hosted project. `init` is needed once per checkout that has no `supabase/config.jsonc`:
+
 ```bash
-# Local (needs Docker)
-npx supabase init            # once, creates supabase/config.toml; commit it
+npx supabase login
+npx supabase init
+npx supabase link --project-ref <ref>
+npx supabase db push --remote --dry-run
+npx supabase db push --remote
+npx supabase migration list --remote
+npx supabase issues --remote --type security
+npx supabase gen types --remote > src/lib/supabase/database.types.ts
+```
+
+Local stack instead (needs Docker):
+
+```bash
 npx supabase start
 npx supabase db reset
-
-# Hosted
-npx supabase login
-npx supabase link --project-ref <ref>
-npx supabase db push
-
-# Typed client (after either)
-npx supabase gen types typescript --local > src/lib/supabase/database.types.ts
 ```
 
 `npm test` runs the migrations in an embedded Postgres (PGlite) with stand-ins for Supabase's

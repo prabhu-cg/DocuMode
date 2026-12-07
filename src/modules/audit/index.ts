@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { logError, redact } from "@/lib/errors/log";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import type { Json } from "@/lib/supabase/database.types";
 
 /**
  * Audit history. Database triggers already record membership, design-system, source and
@@ -26,7 +27,8 @@ export async function recordAuditEvent(input: z.input<typeof AuditEvent>): Promi
       action: event.action,
       entity_type: event.entityType,
       entity_id: event.entityId,
-      metadata: redact(event.metadata),
+      // Input is validated JSON, and redaction only replaces values with strings.
+      metadata: redact(event.metadata) as NonNullable<Json>,
     });
   if (error) logError("audit.write_failed", { action: event.action, cause: error.message });
 }
