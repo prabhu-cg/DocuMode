@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    border-color: var(--border);
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-body text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-foreground tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--foreground);
+  }
+  input,
+  textarea {
+    caret-color: var(--primary-text);
+  }
+}
+
+/*
+ * One heading rule, from the reference: every h1, h2 and .font-display is Newsreader 500,
+ * whatever weight class a page adds. Unlayered so it beats utilities; `.font-sans` opts out.
+ */
+h1:not(.font-sans),
+h2:not(.font-sans),
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

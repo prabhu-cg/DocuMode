@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.vercel
+supabase/.temp/
+supabase/.branches/
+
+# Secrets: never commit. Only .env.example is tracked.
+.env
+.env.*
+!.env.example

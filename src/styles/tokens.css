@@ -1,0 +1,214 @@
+/*
+ * DocuMode design tokens. The ONLY file in the app allowed to contain literal colour values.
+ * Translated from Yedara's "Butter" system; see docs/brand-implementation.md.
+ */
+
+/* ── Colour: light ─────────────────────────────────────────────── */
+:root,
+.light {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #353335;
+  --ink: #4d4a4d;
+  --card: #ffffff;
+  --card-foreground: #4d4a4d;
+  --popover: #ffffff;
+  --popover-foreground: #4d4a4d;
+  --primary: #e8b923;
+  --primary-hover: #d4a615;
+  --primary-foreground: #353335;
+  --primary-soft: #faf4df;
+  --primary-text: #826400;
+  --secondary: #f8f4e4;
+  --secondary-foreground: #353335;
+  --muted: #f8f4e4;
+  --muted-foreground: #6b6b6b;
+  --accent: #faf4df;
+  --accent-foreground: #826400;
+  --surface: #fcfaf3;
+  --border: #ece5cc;
+  --border-strong: #dccfa6;
+  --input: #8a7f6e;
+  --ring: #826400;
+  --success: #146c43;
+  --success-soft: #e6f4ec;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3e0;
+  --info: #1f5f9e;
+  --info-soft: #ebf3fb;
+  --destructive: #b3261e;
+  --destructive-soft: #fdeceb;
+  --scrim: #35333566;
+}
+
+/* ── Colour: dark (warm charcoal, never neutral grey) ──────────── */
+.dark {
+  color-scheme: dark;
+  --background: #141312;
+  --foreground: #faf8f2;
+  --ink: #e6e2da;
+  --card: #1c1b19;
+  --card-foreground: #e6e2da;
+  --popover: #1c1b19;
+  --popover-foreground: #e6e2da;
+  --primary: #e8b923;
+  --primary-hover: #f0c94a;
+  --primary-foreground: #353335;
+  --primary-soft: #2a2410;
+  --primary-text: #f0c94a;
+  --secondary: #262420;
+  --secondary-foreground: #faf8f2;
+  --muted: #262420;
+  --muted-foreground: #a8a399;
+  --accent: #2a2410;
+  --accent-foreground: #f0c94a;
+  --surface: #181716;
+  --border: #2e2b26;
+  --border-strong: #433e35;
+  --input: #7d7569;
+  --ring: #f0c94a;
+  --success: #7ee2ab;
+  --success-soft: #10281c;
+  --warning: #f5c26b;
+  --warning-soft: #2b2110;
+  --info: #8cc2f5;
+  --info-soft: #10202e;
+  --destructive: #ff9d95;
+  --destructive-soft: #2e1513;
+  --scrim: #00000066;
+}
+
+/* ── Scales that Tailwind turns into utilities ─────────────────── */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-scrim: var(--scrim);
+
+  /* Typography */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.43;
+  --text-title: 0.9375rem;
+  --text-title--line-height: 1.4;
+  --text-title--font-weight: 600;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+  --text-headline: 1.75rem;
+  --text-headline--line-height: 1.25;
+  --text-headline--letter-spacing: -0.02em;
+  --text-headline--font-weight: 500;
+  --text-display: 3rem;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
+
+  /* Spacing: 4px grid, plus named layout steps */
+  --spacing: 0.25rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-lg: 2rem;
+  --spacing-sidebar: 18rem;
+  --spacing-control-xs: 1.75rem;
+  --spacing-control-sm: 2.25rem;
+  --spacing-control: 2.5rem;
+  --spacing-control-lg: 3rem;
+
+  /* Layout containers */
+  --container-prose: 48rem;
+  --container-marketing: 72rem;
+  --container-app: 87.5rem;
+
+  /* Responsive breakpoints */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Radius: inputs 8px, menus 11px, cards 20px, buttons and chips are pills */
+  --radius-sm: 0.3rem;
+  --radius-input: 0.5rem;
+  --radius-menu: 0.7rem;
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Shadows: only for things that leave the page plane */
+  --shadow-*: initial;
+  --shadow-raised: 0 2px 4px -1px #1b1a1a0f, 0 8px 24px -6px #1b1a1a24;
+  --shadow-drawer: -12px 0 40px -12px #1b1a1a33;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Borders and interaction states ────────────────────────────── */
+:root {
+  --border-width: 1px;
+  --focus-ring-width: 3px;
+  --disabled-opacity: 0.5;
+  --press-scale: 0.98;
+  --duration-fast: 150ms;
+  --duration-overlay: 200ms;
+}
+
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--focus-ring-width) color-mix(in oklab, var(--ring) 45%, transparent);
+    border-color: var(--ring);
+  }
+  @media (forced-colors: active) {
+    &:focus-visible {
+      outline: 2px solid;
+    }
+  }
+}
+
+@utility pressable {
+  transition-property: color, background-color, border-color, box-shadow, scale;
+  transition-duration: var(--duration-fast);
+  &:active:not(:disabled) {
+    scale: var(--press-scale);
+  }
+  &:disabled {
+    pointer-events: none;
+    opacity: var(--disabled-opacity);
+  }
+}
