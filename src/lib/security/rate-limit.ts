@@ -4,7 +4,9 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 /** Fixed-window budgets. Keys are `<action>:<user or workspace id>`. */
 export const RATE_LIMITS = {
-  authAttempt: { limit: 10, windowSeconds: 300 },
+  authAttempt: { limit: 5, windowSeconds: 900 },
+  authAttemptByIp: { limit: 20, windowSeconds: 900 },
+  invite: { limit: 30, windowSeconds: 3_600 },
   upload: { limit: 20, windowSeconds: 3_600 },
   importStart: { limit: 10, windowSeconds: 3_600 },
   export: { limit: 30, windowSeconds: 3_600 },

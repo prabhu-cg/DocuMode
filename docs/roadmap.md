@@ -1,6 +1,6 @@
 # Roadmap
 
-Proposed. Only Phase 0 has been specified by the product owner.
+Proposed. Phases 2 onwards are not yet specified by the product owner.
 
 | Phase                      | Outcome                                                         |
 | -------------------------- | --------------------------------------------------------------- |
@@ -17,23 +17,29 @@ Proposed. Only Phase 0 has been specified by the product owner.
 ## Before Phase 1
 
 - [x] Typography confirmed: Newsreader headlines.
-- [ ] Index the foreign keys flagged by the Supabase performance advisor (new migration).
+- [x] Foreign keys indexed (migration `20261208000200`).
 - [x] Supabase project created and migrations applied.
 - [x] GitHub repository created and CI passing.
 
 ## Open product decisions
 
-- Sign-in methods (email link, password, Google, SSO).
-- How teammates are invited.
 - Which Figma route, and which Figma plan users are assumed to have.
 - Plan tiers and limits.
 - Data region and retention requirements.
 - Final name and logo.
 
-## Phase 1 definition of done
+Decided: passwordless email links (codes once an email provider is connected); invitations by
+copyable link; Google sign-in parked.
 
-- Sign up, sign in, sign out, password or link recovery, rate limited.
-- Create and switch workspaces; manage members and invitations.
-- Create, rename and delete design systems.
-- Generated database types in use.
-- Tests for the auth guards, and e2e tests for two users proving isolation.
+## Phase 1 status
+
+Built: sign-in and sign-out, workspaces, members, invitations, design systems, generated types,
+guard tests.
+
+Remaining:
+
+- [x] Phase 1 migrations applied to the hosted project; types regenerated.
+- [x] Live tests pass: isolation, invitations and the password attack (8 December 2026).
+- [ ] Connect an email provider, then switch links to codes.
+
+Deferred: theme toggle, workspace rename and delete, account deletion, display names.
