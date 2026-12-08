@@ -20,6 +20,7 @@ const TABLES = [
   "sources",
   "subscriptions",
   "tokens",
+  "workspace_invitations",
   "workspace_members",
   "workspaces",
 ];
@@ -82,6 +83,16 @@ describe("schema", () => {
     );
     expect(rows.map((r) => r.relname)).toEqual(TABLES);
     expect(rows.filter((r) => !r.relrowsecurity)).toEqual([]);
+  });
+
+  it("covers every foreign key with an index", async () => {
+    const { rows } = await ctx.db.query(`
+      select c.conname from pg_constraint c
+      where c.contype = 'f' and c.connamespace = 'public'::regnamespace
+        and not exists (select 1 from pg_index i where i.indrelid = c.conrelid
+          and i.indpred is null
+          and (string_to_array(i.indkey::text, ' ')::int2[])[1:cardinality(c.conkey)] = c.conkey)`);
+    expect(rows).toEqual([]);
   });
 
   it("creates private storage buckets", async () => {
@@ -230,6 +241,118 @@ describe("roles", () => {
       0,
     );
     expect((await ctx.as(vera, "select 1 from public.audit_events")).rows).toHaveLength(0);
+  });
+});
+
+describe("invitations", () => {
+  const ivy = { user: randomUUID() };
+  const mallory = { user: randomUUID() };
+  const insert = `insert into public.workspace_invitations (workspace_id, email, role, token_hash)
+    values ($1, $2, $3, encode(sha256(convert_to($4, 'UTF8')), 'hex'))`;
+  const accept = "select public.accept_invitation($1) as slug";
+  const peek = "select * from public.get_invitation($1)";
+
+  beforeAll(async () => {
+    for (const [user, email] of [
+      [ivy, "Ivy@Example.com"],
+      [mallory, "mallory@example.com"],
+    ] as const) {
+      await ctx.db.query(
+        "insert into auth.users (id, email, email_confirmed_at) values ($1, $2, now())",
+        [user.user, email],
+      );
+    }
+    await ctx.as(adam, insert, [wsA, "ivy@example.com", "editor", "good-token"]);
+  });
+
+  it("is managed by admins only, and never grants ownership", async () => {
+    for (const actor of [vera, eddie, bob]) {
+      await expect(ctx.as(actor, insert, [wsA, "x@example.com", "viewer", "t1"])).rejects.toThrow(
+        /row-level security/,
+      );
+      expect((await ctx.as(actor, "select 1 from public.workspace_invitations")).rows).toEqual([]);
+    }
+    await expect(ctx.as(alice, insert, [wsA, "x@example.com", "owner", "t2"])).rejects.toThrow(
+      /check constraint/,
+    );
+  });
+
+  it("does not let a client choose the expiry or mark acceptance", async () => {
+    await expect(
+      ctx.as(
+        adam,
+        "update public.workspace_invitations set expires_at = now() + interval '1 year'",
+      ),
+    ).rejects.toThrow(/permission denied/);
+    await expect(
+      ctx.as(adam, "update public.workspace_invitations set accepted_at = now()"),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  it("refuses anonymous callers", async () => {
+    await expect(ctx.as("anon", peek, ["good-token"])).rejects.toThrow(/permission denied/);
+    await expect(ctx.as("anon", accept, ["good-token"])).rejects.toThrow(/permission denied/);
+  });
+
+  it("reveals nothing and admits nobody with the wrong email", async () => {
+    expect((await ctx.as(mallory, peek, ["good-token"])).rows).toEqual([
+      { status: "wrong_email", workspace_name: null, invited_role: null },
+    ]);
+    await expect(ctx.as(mallory, accept, ["good-token"])).rejects.toThrow(/invitation_invalid/);
+  });
+
+  it("admits the invited person once, matching email without regard to case", async () => {
+    expect((await ctx.as(ivy, peek, ["good-token"])).rows).toEqual([
+      { status: "ready", workspace_name: "A", invited_role: "editor" },
+    ]);
+    expect((await ctx.as(ivy, accept, ["good-token"])).rows).toEqual([{ slug: "a" }]);
+    const member = await ctx.as(
+      ivy,
+      "select role from public.workspace_members where user_id = $1",
+      [ivy.user],
+    );
+    expect(member.rows).toEqual([{ role: "editor" }]);
+    await expect(ctx.as(ivy, accept, ["good-token"])).rejects.toThrow(/invitation_invalid/);
+  });
+
+  it.each([
+    ["revoked", "set revoked_at = now()"],
+    ["expired", "set expires_at = now() - interval '1 second'"],
+  ])("rejects a %s link", async (token, change) => {
+    await ctx.as(adam, insert, [wsA, "mallory@example.com", "viewer", token]);
+    await ctx.db.query(
+      `update public.workspace_invitations ${change}
+       where token_hash = encode(sha256(convert_to($1, 'UTF8')), 'hex')`,
+      [token],
+    );
+    await expect(ctx.as(mallory, accept, [token])).rejects.toThrow(/invitation_invalid/);
+    // Clear the pending slot for the next case.
+    await ctx.db.query(
+      "update public.workspace_invitations set revoked_at = now() where revoked_at is null and accepted_at is null",
+    );
+  });
+
+  it("shows co-members each other's email, and outsiders nothing", async () => {
+    const emails = "select email from public.profiles where id = $1";
+    expect((await ctx.as(adam, emails, [ivy.user])).rows).toEqual([{ email: "ivy@example.com" }]);
+    expect((await ctx.as(bob, emails, [ivy.user])).rows).toEqual([]);
+    await expect(
+      ctx.as(ivy, "update public.profiles set email = 'x@y.z' where id = $1", [ivy.user]),
+    ).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe("passwords", () => {
+  const read = "select encrypted_password from auth.users where id = $1";
+
+  it("are never stored, whether set at sign-up or later", async () => {
+    const user = randomUUID();
+    await ctx.db.query("insert into auth.users (id, encrypted_password) values ($1, 'hash')", [
+      user,
+    ]);
+    expect((await ctx.db.query(read, [user])).rows).toEqual([{ encrypted_password: "" }]);
+    await ctx.db.query("update auth.users set encrypted_password = 'hash2' where id = $1", [user]);
+    expect((await ctx.db.query(read, [user])).rows).toEqual([{ encrypted_password: "" }]);
   });
 });
 

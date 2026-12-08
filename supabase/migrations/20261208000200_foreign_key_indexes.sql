@@ -1,0 +1,26 @@
+-- Cover every foreign key, so joins and cascading deletes do not scan whole tables.
+create index assets_design_system_id_fk_idx on public.assets (design_system_id, workspace_id);
+create index assets_source_ws_fk_idx on public.assets (source_id, workspace_id);
+create index component_properties_component_id_fk_idx on public.component_properties (component_id, workspace_id);
+create index component_variants_component_id_fk_idx on public.component_variants (component_id, workspace_id);
+create index components_design_system_id_fk_idx on public.components (design_system_id, workspace_id);
+create index components_last_snapshot_id_fk_idx on public.components (last_snapshot_id, workspace_id);
+create index components_source_ds_fk_idx on public.components (source_id, design_system_id);
+create index components_source_ws_fk_idx on public.components (source_id, workspace_id);
+create index design_systems_created_by_fk_idx on public.design_systems (created_by);
+create index doc_blocks_page_id_fk_idx on public.doc_blocks (page_id, workspace_id);
+create index doc_pages_component_id_fk_idx on public.doc_pages (component_id, design_system_id);
+create index doc_pages_design_system_id_fk_idx on public.doc_pages (design_system_id, workspace_id);
+create index import_jobs_requested_by_fk_idx on public.import_jobs (requested_by);
+create index import_jobs_snapshot_id_fk_idx on public.import_jobs (snapshot_id, workspace_id);
+create index import_jobs_source_ws_fk_idx on public.import_jobs (source_id, workspace_id);
+create index import_snapshots_created_by_fk_idx on public.import_snapshots (created_by);
+create index import_snapshots_source_ws_fk_idx on public.import_snapshots (source_id, workspace_id);
+create index publications_design_system_id_fk_idx on public.publications (design_system_id, workspace_id);
+create index publications_published_by_fk_idx on public.publications (published_by);
+create index sources_design_system_id_fk_idx on public.sources (design_system_id, workspace_id);
+create index tokens_design_system_id_fk_idx on public.tokens (design_system_id, workspace_id);
+create index tokens_last_snapshot_id_fk_idx on public.tokens (last_snapshot_id, workspace_id);
+create index tokens_source_ds_fk_idx on public.tokens (source_id, design_system_id);
+create index tokens_source_ws_fk_idx on public.tokens (source_id, workspace_id);
+create index workspaces_created_by_fk_idx on public.workspaces (created_by);

@@ -1,37 +1,67 @@
 import "server-only";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 import { z } from "zod";
+import { isSupabaseConfigured } from "@/lib/env/public";
 import { AppError } from "@/lib/errors";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { hasAtLeast, WorkspaceRole } from "@/modules/workspaces";
 
-/** Call at the top of every server action, route handler and protected page. */
-export async function requireUser() {
+/** Verified once per request. getUser() asks the auth server; never trust getSession(). */
+const currentUser = cache(async () => {
+  if (!isSupabaseConfigured()) return null;
   const supabase = await createSupabaseServerClient();
-  // getUser() verifies with the auth server; never trust getSession() for authorisation.
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) throw new AppError("unauthenticated", "Please sign in");
-  return { user: data.user, supabase };
+  return error || !data.user ? null : { user: data.user, supabase };
+});
+
+export async function getCurrentUser() {
+  return (await currentUser())?.user ?? null;
 }
 
-/** Required before any service-role work on a workspace, since that bypasses RLS. */
-export async function requireWorkspaceRole(workspaceId: string, required: WorkspaceRole) {
+/** For server actions and route handlers. */
+export async function requireUser() {
+  const current = await currentUser();
+  if (!current) throw new AppError("unauthenticated", "Please sign in");
+  return current;
+}
+
+/** For pages: sends a signed-out visitor to sign in, then back. */
+export async function requirePageUser(returnTo: string) {
+  const current = await currentUser();
+  if (!current) redirect(`/sign-in?next=${encodeURIComponent(returnTo)}`);
+  return current;
+}
+
+/**
+ * Resolves a workspace and checks the caller's role. Required before any service-role work,
+ * since that bypasses RLS. Non-members get "not found" so workspaces cannot be probed.
+ */
+export async function requireWorkspace(slug: string, required: WorkspaceRole) {
   const { user, supabase } = await requireUser();
   const notFound = new AppError("not_found", "Workspace not found");
-  if (!z.uuid().safeParse(workspaceId).success) throw notFound;
+  if (!z.string().max(60).safeParse(slug).success) throw notFound;
 
-  const { data, error } = await supabase
+  const workspace = await supabase
+    .from("workspaces")
+    .select("id, name, slug")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (workspace.error) throw new AppError("internal", "Could not check access");
+  if (!workspace.data) throw notFound;
+
+  const membership = await supabase
     .from("workspace_members")
     .select("role")
-    .eq("workspace_id", workspaceId)
+    .eq("workspace_id", workspace.data.id)
     .eq("user_id", user.id)
     .maybeSingle();
-  if (error) throw new AppError("internal", "Could not check access", { cause: error });
-  // Non-members get "not found" so workspace ids cannot be probed.
-  if (!data) throw notFound;
+  if (membership.error) throw new AppError("internal", "Could not check access");
+  if (!membership.data) throw notFound;
 
-  const role = WorkspaceRole.parse(data.role);
+  const role = WorkspaceRole.parse(membership.data.role);
   if (!hasAtLeast(role, required)) {
     throw new AppError("forbidden", "You do not have permission to do this");
   }
-  return { user, supabase, role };
+  return { user, supabase, workspace: workspace.data, role };
 }

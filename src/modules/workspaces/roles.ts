@@ -9,11 +9,7 @@ export function hasAtLeast(role: WorkspaceRole, required: WorkspaceRole): boolea
   return WORKSPACE_ROLES.indexOf(role) >= WORKSPACE_ROLES.indexOf(required);
 }
 
-export const CreateWorkspaceInput = z.strictObject({
-  name: z.string().trim().min(1).max(120),
-  slug: z
-    .string()
-    .max(60)
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-});
-export type CreateWorkspaceInput = z.infer<typeof CreateWorkspaceInput>;
+/** Ownership is never granted by invitation link. */
+export const INVITABLE_ROLES = ["viewer", "editor", "admin"] as const;
+
+export const WorkspaceName = z.string().trim().min(1).max(120);

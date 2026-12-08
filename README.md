@@ -2,7 +2,9 @@
 
 Turns design-system source files into structured, editable documentation. _Working product name._
 
-**Status: Phase 0 (foundation).** There are no product features yet. `/` shows a UI reference sheet.
+**Status: Phase 1 (accounts and workspaces).** Email-link sign-in, workspaces, members, copy-link
+invitations and design-system management. Importing is not built yet. `/foundation` shows a UI
+reference sheet.
 
 ## Requirements
 
@@ -21,15 +23,26 @@ npm run dev
 
 ## Scripts
 
-| Command            | What it does                                                  |
-| ------------------ | ------------------------------------------------------------- |
-| `npm run dev`      | Development server                                            |
-| `npm run check`    | Format check, lint, typecheck, unit and database tests, build |
-| `npm test`         | Vitest: unit tests and migration/RLS tests                    |
-| `npm run test:e2e` | Playwright against a production build, on port 3100           |
-| `npm run format`   | Apply Prettier                                                |
+| Command             | What it does                                                   |
+| ------------------- | -------------------------------------------------------------- |
+| `npm run dev`       | Development server                                             |
+| `npm run check`     | Format check, lint, typecheck, unit and database tests, build  |
+| `npm test`          | Vitest: unit tests and migration/RLS tests                     |
+| `npm run test:e2e`  | Playwright against a production build, on port 3100            |
+| `npm run test:live` | Two-account isolation test against the project in `.env.local` |
+| `npm run format`    | Apply Prettier                                                 |
 
 First e2e run: `npx playwright install chromium`.
+
+`test:live` writes to that Supabase project: it creates temporary users and workspaces and deletes
+them afterwards. Their audit events remain, because the log is append-only.
+
+## Sign-in setup
+
+In Supabase under **Authentication → URL Configuration**, set the Site URL to your origin and allow
+`<origin>/auth/callback`. `NEXT_PUBLIC_SITE_URL` must be the same origin: it is used in sign-in and
+invitation links. The built-in email sender is for testing only; connect your own SMTP provider
+before inviting real users.
 
 ## Environment variables
 

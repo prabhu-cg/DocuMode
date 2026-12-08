@@ -5,7 +5,7 @@ test("renders the foundation page under a strict CSP without errors", async ({ p
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   page.on("pageerror", (error) => errors.push(error.message));
 
-  const response = await page.goto("/");
+  const response = await page.goto("/foundation");
   const csp = response!.headers()["content-security-policy"]!;
   expect(csp).toContain("'strict-dynamic'");
   expect(csp).not.toContain("unsafe-eval");
@@ -20,7 +20,7 @@ test("renders the foundation page under a strict CSP without errors", async ({ p
 });
 
 test("applies tokens in both themes", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/foundation");
   const background = (theme: string) =>
     page
       .getByRole("region", { name: `${theme} theme` })
@@ -31,7 +31,7 @@ test("applies tokens in both themes", async ({ page }) => {
 });
 
 test("sets headings in Newsreader and interface text in DM Sans", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/foundation");
   const font = (selector: string) =>
     page
       .locator(selector)
@@ -45,7 +45,7 @@ test("sets headings in Newsreader and interface text in DM Sans", async ({ page 
 });
 
 test("does not scroll sideways", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/foundation");
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

@@ -3,13 +3,33 @@
 Status key: **Done** = implemented and tested here. **Partial** = primitive exists, not yet wired
 into a feature (there are no features). **Planned** = not built.
 
-## Authentication and authorisation (Partial)
+## Authentication and authorisation (Done)
 
-- Supabase Auth with cookie sessions; `proxy.ts` refreshes them. The proxy is **not** an
-  authorisation check.
-- Every server action, route handler and protected page calls `requireUser` or
-  `requireWorkspaceRole`.
-- Guards are not yet covered by tests and no sign-in flow exists (Phase 1).
+- Passwordless email links through Supabase Auth, with cookie sessions refreshed by `proxy.ts`.
+  The proxy is **not** an authorisation check.
+- Pages use `requirePageUser`; actions use `requireUser` or `requireWorkspace`. RLS checks again.
+- Return paths are restricted to this site. Sending links is rate limited per address and per IP.
+- Anyone can create an account. They see nothing until they create or join a workspace.
+- `/auth/callback` accepts `token_hash` links as well as PKCE codes. Such a link signs in whoever
+  opens it, so treat it like a password.
+
+## Passwords are disabled (migration `20261208000300`)
+
+Supabase accepts password sign-ups through its API even though DocuMode offers only email links.
+Tested on 8 December 2026: if an outsider registered someone's address with a password and the owner
+clicked that confirmation email, the outsider could sign in as them. A trigger on `auth.users` now
+discards every password. `tests/live/passwords.spec.ts` checks this against the real project; run
+it after Supabase upgrades. Keep **Confirm email** on: invitations depend on it.
+
+The "leaked password protection" advisor warning does not apply while no passwords are stored.
+
+## Invitations (Done)
+
+- 256-bit random token; only its SHA-256 is stored. Shown to the admin once.
+- Single use, expires after 7 days, revocable, never grants ownership.
+- Only a signed-in user whose confirmed email matches can see details or accept.
+- The token is in the URL path, so it can appear in hosting logs. It is useless without access to
+  the invited mailbox.
 
 ## Workspace isolation (Done, against PGlite)
 
@@ -17,8 +37,8 @@ RLS on every table, anonymous access revoked, column-level update grants, compos
 foreign keys, immutable `workspace_id`. Migrations were applied to the hosted
 project on 7 December 2026 and its advisors run. Two findings are intentional:
 `create_workspace` is a `SECURITY DEFINER` function that signed-in users may call, and
-`private.rate_limits` has RLS with no policy (server only). Isolation behaviour has not been
-tested against the hosted project.
+`private.rate_limits` has RLS with no policy (server only). Isolation was tested against the hosted project on 8 December 2026
+(`tests/live/isolation.spec.ts`).
 
 ## Service-role key (Done)
 
@@ -77,7 +97,7 @@ The network path has no live integration test.
 ## Rate limiting (Partial)
 
 Postgres fixed window via `enforceRateLimit`, failing closed. Budgets are in
-`lib/security/rate-limit.ts`; nothing calls it yet. Also configure Supabase Auth limits and
+`lib/security/rate-limit.ts`; sign-in and invitations use it. Also configure Supabase Auth limits and
 Vercel Firewall for unauthenticated traffic.
 
 ## Audit logging (Done for row changes)

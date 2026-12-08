@@ -30,26 +30,36 @@ docs/
 
 ## Modules
 
-| Module           | Responsibility                      | Phase 0 content                         |
-| ---------------- | ----------------------------------- | --------------------------------------- |
-| `auth`           | Authentication and authorisation    | `requireUser`, `requireWorkspaceRole`   |
-| `workspaces`     | Users, workspaces, roles            | Role ordering, input schema             |
-| `design-systems` | Design-system management            | Input schema                            |
-| `integrations`   | Source adapters                     | `SourceAdapter`, registry (no adapters) |
-| `imports`        | Import processing and change review | Job state machine, change type          |
-| `canonical`      | Canonical design-system model       | Zod schema v1.0.0                       |
-| `generation`     | Documentation generation            | Contract                                |
-| `editing`        | Documentation editing               | Block schema, regeneration rule         |
-| `publishing`     | Preview and publishing              | Types                                   |
-| `export`         | Export services                     | Contract                                |
-| `billing`        | Billing and entitlements            | Contract                                |
-| `audit`          | Audit history                       | `recordAuditEvent`                      |
+| Module           | Responsibility                      | Current content                            |
+| ---------------- | ----------------------------------- | ------------------------------------------ |
+| `auth`           | Authentication and authorisation    | Email-link sign-in, page and action guards |
+| `workspaces`     | Users, workspaces, roles            | Workspaces, members, invitations           |
+| `design-systems` | Design-system management            | Create, rename, delete                     |
+| `integrations`   | Source adapters                     | `SourceAdapter`, registry (no adapters)    |
+| `imports`        | Import processing and change review | Job state machine, change type             |
+| `canonical`      | Canonical design-system model       | Zod schema v1.0.0                          |
+| `generation`     | Documentation generation            | Contract                                   |
+| `editing`        | Documentation editing               | Block schema, regeneration rule            |
+| `publishing`     | Preview and publishing              | Types                                      |
+| `export`         | Export services                     | Contract                                   |
+| `billing`        | Billing and entitlements            | Contract                                   |
+| `audit`          | Audit history                       | `recordAuditEvent`                         |
 
 "Contract" means types only: there is no behaviour behind it yet.
 
 **Boundary rules.** Import another module only through `@/modules/<name>` (lint-enforced).
 Source-specific code lives only inside an adapter. `lib/` does not depend on routes or on
 domain modules, except `canonical` types.
+
+## Request flow for changes
+
+```
+form ─► server action ─► requireWorkspace(slug, role) ─► module service ─► Supabase as the user (RLS)
+```
+
+Services receive the caller's client, so Row Level Security applies to everything they do. The
+service role is used only for rate limiting and audit writes. Layouts draw chrome; every page and
+action checks access itself.
 
 ## Data flow for imports (design; not yet built)
 
