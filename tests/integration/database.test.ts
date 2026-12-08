@@ -435,6 +435,10 @@ describe("integrity", () => {
   });
 
   it("deletes a whole workspace, keeping its audit trail", async () => {
+    const refused = await ctx.as(adam, "delete from public.workspaces where id = $1 returning id", [
+      wsA,
+    ]);
+    expect(refused.rows).toEqual([]);
     const removed = await ctx.as(alice, "delete from public.workspaces where id = $1", [wsA]);
     expect(removed.affectedRows).toBe(1);
     for (const table of ["design_systems", "sources", "import_snapshots", "workspace_members"]) {

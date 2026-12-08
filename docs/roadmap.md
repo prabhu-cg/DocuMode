@@ -47,4 +47,4 @@ Plan tiers and limits; data region and retention; final name and logo.
 Decided: passwordless email links; invitations by copyable link; Google sign-in parked; Figma files
 arrive by link.
 
-Deferred: theme toggle, workspace rename and delete, account deletion, display names.
+Deferred: theme toggle, account deletion, display names.

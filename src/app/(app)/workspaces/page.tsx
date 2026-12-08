@@ -1,63 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Disclosure } from "@/components/disclosure";
-import { PageHeader } from "@/components/page-header";
-import { Card } from "@/components/ui/card";
+import { CardCollection } from "@/components/cards/card-collection";
+import { EntityCard } from "@/components/cards/entity-card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { requirePageUser } from "@/modules/auth";
-import { listWorkspaces } from "@/modules/workspaces";
-import { createWorkspaceAction } from "./actions";
+import { hasAtLeast, listWorkspaceCards } from "@/modules/workspaces";
+import { createWorkspaceAction, deleteWorkspaceAction, renameWorkspaceAction } from "./actions";
 
 export const metadata: Metadata = { title: "Workspaces" };
 
 export default async function WorkspacesPage() {
-  const { supabase } = await requirePageUser("/workspaces");
-  const workspaces = await listWorkspaces(supabase);
+  const { supabase, user } = await requirePageUser("/workspaces");
+  const workspaces = await listWorkspaceCards(supabase, user.id);
 
   return (
-    <main className="mx-auto max-w-prose px-gutter py-10">
-      <PageHeader
+    <main className="mx-auto max-w-5xl px-gutter py-12 lg:px-gutter-lg">
+      <CardCollection
         title="Workspaces"
-        description={
-          workspaces.length === 0
-            ? "Create a workspace to start. Your design systems and teammates live in it."
-            : null
-        }
-      />
-      {workspaces.length > 0 && (
-        <Card className="mb-6 gap-0 p-0">
-          <ul>
-            {workspaces.map((workspace) => (
-              <li key={workspace.id} className="border-t first:border-t-0">
-                <Link
-                  href={`/w/${workspace.slug}`}
-                  className="focus-ring block rounded-card p-4 text-title break-words text-foreground hover:bg-muted"
-                >
-                  {workspace.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-      <Disclosure
-        key={String(workspaces.length === 0)}
-        label="New workspace"
-        defaultOpen={workspaces.length === 0}
-      >
-        <Card>
-          <h2 className="font-sans text-title">New workspace</h2>
-          <ActionForm action={createWorkspaceAction} className="flex flex-wrap items-end gap-3">
-            <div className="flex min-w-0 flex-1 basis-48 flex-col gap-2">
+        count={{ total: workspaces.length, noun: "workspace" }}
+        empty={{
+          title: "No workspaces yet",
+          hint: "Choose “New workspace” to start. Your design systems and teammates live in it.",
+        }}
+        create={{
+          label: "New workspace",
+          form: (
+            <ActionForm action={createWorkspaceAction} className="flex flex-col gap-3">
               <Label htmlFor="name">Name</Label>
               <Input id="name" name="name" required maxLength={120} />
-            </div>
-            <SubmitButton>Create workspace</SubmitButton>
-          </ActionForm>
-        </Card>
-      </Disclosure>
+              <div>
+                <SubmitButton>Create workspace</SubmitButton>
+              </div>
+            </ActionForm>
+          ),
+        }}
+      >
+        {workspaces.map((workspace) => (
+          <li key={workspace.id}>
+            <EntityCard
+              href={`/w/${workspace.slug}`}
+              name={workspace.name}
+              detail={`${workspace.designSystems} design system${workspace.designSystems === 1 ? "" : "s"}`}
+              editedAt={workspace.editedAt}
+              rename={
+                hasAtLeast(workspace.role, "admin")
+                  ? { action: renameWorkspaceAction.bind(null, workspace.slug), maxLength: 120 }
+                  : undefined
+              }
+              remove={
+                workspace.role === "owner"
+                  ? {
+                      title: `Delete ${workspace.name}?`,
+                      description:
+                        "Its design systems, invitations and memberships are permanently deleted for everyone. This cannot be undone.",
+                      confirmLabel: "Delete workspace",
+                      action: deleteWorkspaceAction.bind(null, workspace.slug),
+                    }
+                  : undefined
+              }
+            />
+          </li>
+        ))}
+      </CardCollection>
     </main>
   );
 }

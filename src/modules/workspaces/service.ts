@@ -70,3 +70,45 @@ export async function removeMember(db: Db, workspaceId: string, memberId: unknow
   if (error) throw dbError(error);
   assertAffected(data);
 }
+
+/** Workspaces with what their cards show. RLS limits rows to the caller's workspaces. */
+export async function listWorkspaceCards(db: Db, userId: string) {
+  const { data, error } = await db
+    .from("workspaces")
+    .select(
+      "id, name, slug, updated_at, design_systems(updated_at), workspace_members(user_id, role)",
+    )
+    .order("name");
+  if (error) throw dbError(error);
+  return data.map((workspace) => ({
+    id: workspace.id,
+    name: workspace.name,
+    slug: workspace.slug,
+    role: WorkspaceRole.parse(
+      workspace.workspace_members.find((member) => member.user_id === userId)?.role ?? "viewer",
+    ),
+    designSystems: workspace.design_systems.length,
+    // Work inside the workspace counts as editing it.
+    editedAt: [workspace.updated_at, ...workspace.design_systems.map((system) => system.updated_at)]
+      .sort()
+      .at(-1)!,
+  }));
+}
+
+/** The slug stays, so existing links keep working. */
+export async function renameWorkspace(db: Db, workspaceId: string, input: unknown): Promise<void> {
+  const name = parseInput(z.object({ name: WorkspaceName }), { name: input }).name;
+  const { data, error } = await db
+    .from("workspaces")
+    .update({ name })
+    .eq("id", workspaceId)
+    .select("id");
+  if (error) throw dbError(error);
+  assertAffected(data);
+}
+
+export async function deleteWorkspace(db: Db, workspaceId: string): Promise<void> {
+  const { data, error } = await db.from("workspaces").delete().eq("id", workspaceId).select("id");
+  if (error) throw dbError(error);
+  assertAffected(data);
+}

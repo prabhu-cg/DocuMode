@@ -26,7 +26,8 @@ async function signIn(browser: Browser, who: string): Promise<{ page: Page; emai
 }
 
 async function createWorkspace(page: Page, name: string) {
-  await page.getByLabel("Name").fill(name);
+  await page.getByRole("button", { name: "New workspace" }).first().click();
+  await page.getByRole("textbox", { name: "Name", exact: true }).fill(name);
   await page.getByRole("button", { name: "Create workspace" }).click();
   await expect(page).toHaveURL(`/w/${name}`);
 }
@@ -43,7 +44,8 @@ test("two accounts stay isolated until one invites the other", async ({ browser 
   const spaceA = `/w/${workspaceName("alice")}`;
 
   await createWorkspace(alice.page, workspaceName("alice"));
-  await alice.page.getByLabel("Name").fill("Core system");
+  await alice.page.getByRole("button", { name: "New design system" }).click();
+  await alice.page.getByRole("textbox", { name: "Name", exact: true }).fill("Core system");
   await alice.page.getByRole("button", { name: "Create design system" }).click();
   await expect(alice.page.getByRole("heading", { level: 1 })).toHaveText("Core system");
   await createWorkspace(bob.page, workspaceName("bob"));
@@ -77,7 +79,8 @@ test("two accounts stay isolated until one invites the other", async ({ browser 
     await bob.page.getByRole("button", { name: "Join workspace" }).click();
     await expect(bob.page).toHaveURL(spaceA);
     await expect(bob.page.getByText("Core system")).toBeVisible();
-    await expect(bob.page.getByRole("button", { name: "Create design system" })).toHaveCount(0);
+    await expect(bob.page.getByRole("button", { name: "New design system" })).toHaveCount(0);
+    await expect(bob.page.getByRole("button", { name: /^(Rename|Delete) / })).toHaveCount(0);
     await bob.page.goto(invitePath);
     await expect(bob.page.getByText("already been used")).toBeVisible();
   });
@@ -95,14 +98,32 @@ test("two accounts stay isolated until one invites the other", async ({ browser 
     await expect(bob.page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   });
 
+  await test.step("rename and delete from the cards", async () => {
+    await alice.page.goto(spaceA);
+    await alice.page.getByRole("button", { name: "Rename Core system" }).click();
+    await alice.page.getByLabel("New name for Core system").fill("Core system v2");
+    await alice.page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(alice.page.getByRole("link", { name: "Core system v2" })).toBeVisible();
+
+    await alice.page.goto("/workspaces");
+    await alice.page.getByRole("button", { name: "New workspace" }).first().click();
+    await alice.page.getByRole("textbox", { name: "Name", exact: true }).fill(`e2e-${run}-spare`);
+    await alice.page.getByRole("button", { name: "Create workspace" }).click();
+    await expect(alice.page).toHaveURL(`/w/e2e-${run}-spare`);
+    await alice.page.goto("/workspaces");
+    await alice.page.getByRole("button", { name: `Delete e2e-${run}-spare` }).click();
+    await alice.page.getByRole("button", { name: "Delete workspace" }).click();
+    await expect(alice.page.getByRole("link", { name: `e2e-${run}-spare` })).toHaveCount(0);
+  });
+
   await test.step("rename and delete a design system", async () => {
     await alice.page.goto(`${spaceA}/design-systems/core-system`);
-    await alice.page.getByLabel("Name").fill("Renamed system");
+    await alice.page.getByRole("textbox", { name: "Name", exact: true }).fill("Renamed system");
     await alice.page.getByRole("button", { name: "Save changes" }).click();
     await expect(alice.page.getByRole("heading", { level: 1 })).toHaveText("Renamed system");
     await alice.page.getByRole("button", { name: "Delete design system" }).click();
     await alice.page.getByRole("button", { name: "Delete", exact: true }).click();
     await expect(alice.page).toHaveURL(spaceA);
-    await expect(alice.page.getByText("A design system holds")).toBeVisible();
+    await expect(alice.page.getByText("No design systems yet")).toBeVisible();
   });
 });

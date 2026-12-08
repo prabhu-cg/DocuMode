@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertDialog } from "radix-ui";
-import { useActionState } from "react";
+import { useActionState, type ReactElement } from "react";
 import { FormStatus, SubmitButton } from "@/components/action-form";
 import { Button } from "@/components/ui/button";
 import type { ActionState } from "@/lib/action-state";
@@ -14,7 +14,8 @@ export function ConfirmDialog({
   confirmLabel,
   action,
 }: {
-  trigger: string;
+  /** Button text, or a complete control such as an icon button. */
+  trigger: string | ReactElement;
   title: string;
   description: string;
   confirmLabel: string;
@@ -24,9 +25,13 @@ export function ConfirmDialog({
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger asChild>
-        <Button variant="destructive" size="sm">
-          {trigger}
-        </Button>
+        {typeof trigger === "string" ? (
+          <Button variant="destructive" size="sm">
+            {trigger}
+          </Button>
+        ) : (
+          trigger
+        )}
       </AlertDialog.Trigger>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 z-40 bg-scrim" />

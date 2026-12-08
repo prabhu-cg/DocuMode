@@ -17,7 +17,7 @@ const DesignSystemInput = z.object({
 export async function listDesignSystems(db: Db, workspaceId: string) {
   const { data, error } = await db
     .from("design_systems")
-    .select("id, name, slug, description")
+    .select("id, name, slug, description, updated_at")
     .eq("workspace_id", workspaceId)
     .order("name");
   if (error) throw dbError(error);
@@ -74,6 +74,23 @@ export async function deleteDesignSystem(db: Db, workspaceId: string, slug: stri
   const { data, error } = await db
     .from("design_systems")
     .delete()
+    .eq("workspace_id", workspaceId)
+    .eq("slug", slug)
+    .select("id");
+  if (error) throw dbError(error);
+  assertAffected(data);
+}
+
+export async function renameDesignSystem(
+  db: Db,
+  workspaceId: string,
+  slug: string,
+  input: unknown,
+): Promise<void> {
+  const { name } = parseInput(DesignSystemInput.pick({ name: true }), { name: input });
+  const { data, error } = await db
+    .from("design_systems")
+    .update({ name })
     .eq("workspace_id", workspaceId)
     .eq("slug", slug)
     .select("id");

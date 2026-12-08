@@ -10,6 +10,7 @@ import { requireWorkspace } from "@/modules/auth";
 import {
   createDesignSystem,
   deleteDesignSystem,
+  renameDesignSystem,
   updateDesignSystem,
 } from "@/modules/design-systems";
 import {
@@ -52,6 +53,19 @@ export async function updateDesignSystemAction(
     });
     refresh();
     return { message: "Saved" };
+  });
+}
+
+export async function renameDesignSystemAction(
+  slug: string,
+  system: string,
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  return runAction(async () => {
+    const { supabase, workspace } = await requireWorkspace(slug, "editor");
+    await renameDesignSystem(supabase, workspace.id, system, formData.get("name"));
+    refresh();
   });
 }
 

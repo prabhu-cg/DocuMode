@@ -41,6 +41,9 @@ detection, notification email, retention and deletion tooling.
 Contact notices go to a **public** issue tracker: topic and record id only (enforced by the
 function's parameter type and a test). The token must be limited to issues on one repository.
 
+Workspace owners can delete a workspace from its card, which permanently removes its design systems,
+invitations and memberships (the audit log is kept). Row Level Security allows this for owners only.
+
 ## Workspace isolation (Done, against PGlite)
 
 RLS on every table, anonymous access revoked, column-level update grants, composite tenant
