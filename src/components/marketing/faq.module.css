@@ -1,0 +1,23 @@
+/* Open and close smoothly where the browser can; elsewhere it simply toggles. */
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    interpolate-size: allow-keywords;
+  }
+  .item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 200ms var(--ease-out-expo),
+      content-visibility 200ms allow-discrete;
+  }
+  .item[open]::details-content {
+    block-size: auto;
+    transition-duration: 300ms;
+  }
+  .item svg {
+    transition: rotate 300ms var(--ease-out-expo);
+  }
+}
+.item[open] svg {
+  rotate: 180deg;
+}

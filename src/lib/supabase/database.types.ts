@@ -39,6 +39,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          fingerprint: string
+          id: string
+          message: string
+          name: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+          fingerprint: string
+          message: string
+          name: string
+          topic: string
+        }
+        Update: Record<string, never>
+        Relationships: []
+      }
+      waitlist_entries: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+          source: string
+        }
+        Update: Record<string, never>
+        Relationships: []
+      }
       assets: {
         Row: {
           byte_size: number

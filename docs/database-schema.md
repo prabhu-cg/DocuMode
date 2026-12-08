@@ -12,6 +12,7 @@ Source of truth: `supabase/migrations/`.
 | `20261208000200_foreign_key_indexes`    | An index for every foreign key            |
 | `20261208000300_disable_passwords`      | No password is ever stored                |
 | `20261208000400_doc_pages_parent_index` | Missing foreign key index                 |
+| `20261209000100_leads`                  | Waitlist and contact messages             |
 
 ## Relationships
 
@@ -28,6 +29,7 @@ design_systems ─< assets
 design_systems ─< doc_pages ─< doc_blocks      (doc_pages may link a component and a parent page)
 design_systems ─< publications
 audit_events (no foreign keys)
+waitlist_entries, contact_messages (website; no workspace, server access only)
 ```
 
 ## Tables

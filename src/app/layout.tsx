@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Mono, DM_Sans, Newsreader } from "next/font/google";
 import { connection } from "next/server";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
@@ -18,9 +19,12 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: { default: "DocuMode", template: "%s · DocuMode" },
   description: "Design-system documentation, generated from your source files.",
-  // Remove when there is something public to index.
+  // No approved logo yet. An empty icon avoids a failing favicon request without inventing a mark.
+  icons: { icon: "data:," },
+  // Private by default; public pages opt in through pageMetadata().
   robots: { index: false, follow: false },
 };
 

@@ -39,6 +39,8 @@
   --destructive: #b3261e;
   --destructive-soft: #fdeceb;
   --scrim: #35333566;
+  --device-bezel: #353335;
+  --device-deck: #d9d4c7;
 }
 
 /* ── Colour: dark (warm charcoal, never neutral grey) ──────────── */
@@ -76,6 +78,8 @@
   --destructive: #ff9d95;
   --destructive-soft: #2e1513;
   --scrim: #00000066;
+  --device-bezel: #000000;
+  --device-deck: #433e35;
 }
 
 /* ── Scales that Tailwind turns into utilities ─────────────────── */
@@ -115,6 +119,8 @@
   --color-destructive: var(--destructive);
   --color-destructive-soft: var(--destructive-soft);
   --color-scrim: var(--scrim);
+  --color-device-bezel: var(--device-bezel);
+  --color-device-deck: var(--device-deck);
 
   /* Typography */
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
@@ -140,6 +146,18 @@
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 500;
 
+  /* Marketing sizes: 16px body, section titles, and the 72px hero from `sm` */
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.6;
+  --text-section: 2.25rem;
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.02em;
+  --text-section--font-weight: 500;
+  --text-hero: 4.5rem;
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.025em;
+  --text-hero--font-weight: 500;
+
   /* Spacing: 4px grid, plus named layout steps */
   --spacing: 0.25rem;
   --spacing-gutter: 1rem;
@@ -149,6 +167,7 @@
   --spacing-control-sm: 2.25rem;
   --spacing-control: 2.5rem;
   --spacing-control-lg: 3rem;
+  --spacing-section: 5rem;
 
   /* Layout containers */
   --container-prose: 48rem;
@@ -173,6 +192,8 @@
   --shadow-*: initial;
   --shadow-raised: 0 2px 4px -1px #1b1a1a0f, 0 8px 24px -6px #1b1a1a24;
   --shadow-drawer: -12px 0 40px -12px #1b1a1a33;
+  /* The one picture of a device (from the reference system). */
+  --shadow-device: 0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

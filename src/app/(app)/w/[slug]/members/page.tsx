@@ -35,15 +35,22 @@ export default async function MembersPage({ params }: PageProps<"/w/[slug]/membe
   const invitations = isAdmin ? await listPendingInvitations(supabase, workspace.id) : [];
   // Only owners may manage owners.
   const assignable = role === "owner" ? WORKSPACE_ROLES : INVITABLE_ROLES;
+  // The database refuses to remove the last owner, so do not offer what can only fail.
+  const soleOwner = members.filter((member) => member.role === "owner").length === 1;
 
   return (
     <div className="max-w-prose">
-      <PageHeader title="Members" />
+      <PageHeader
+        title="Members"
+        description="Viewers read. Editors also change design systems. Admins also invite and remove people."
+      />
       <Card className="mb-6 p-0">
         <ul>
           {members.map((member) => {
             const isSelf = member.userId === user.id;
-            const manageable = isAdmin && (role === "owner" || member.role !== "owner");
+            const lastOwner = soleOwner && member.role === "owner";
+            const manageable =
+              isAdmin && !lastOwner && (role === "owner" || member.role !== "owner");
             return (
               <li
                 key={member.id}
@@ -75,7 +82,7 @@ export default async function MembersPage({ params }: PageProps<"/w/[slug]/membe
                 ) : (
                   <Badge variant="outline">{label(member.role)}</Badge>
                 )}
-                {isSelf ? (
+                {isSelf && !lastOwner ? (
                   <ConfirmDialog
                     trigger="Leave"
                     title={`Leave ${workspace.name}?`}
@@ -99,10 +106,15 @@ export default async function MembersPage({ params }: PageProps<"/w/[slug]/membe
           })}
         </ul>
       </Card>
+      {soleOwner && role === "owner" && (
+        <p className="-mt-3 mb-6 text-muted-foreground">
+          You are the only owner. Make someone else an owner before you leave.
+        </p>
+      )}
 
       {isAdmin && (
         <Card className="mb-6">
-          <h2 className="text-title">Invite a teammate</h2>
+          <h2 className="font-sans text-title">Invite a teammate</h2>
           <ActionForm
             action={inviteAction.bind(null, workspace.slug)}
             className="flex flex-wrap items-end gap-3"
@@ -128,17 +140,20 @@ export default async function MembersPage({ params }: PageProps<"/w/[slug]/membe
 
       {invitations.length > 0 && (
         <Card>
-          <h2 className="text-title">Pending invitations</h2>
+          <h2 className="font-sans text-title">Pending invitations</h2>
           <ul className="flex flex-col gap-3">
             {invitations.map((invitation) => (
               <li key={invitation.id} className="flex flex-wrap items-center gap-3">
                 <span className="min-w-0 flex-1 basis-48 break-words">
-                  {invitation.email} · {label(invitation.role)} · expires{" "}
-                  {new Date(invitation.expires_at).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "short",
-                    timeZone: "UTC",
-                  })}
+                  <span className="block text-foreground">{invitation.email}</span>
+                  <span className="block text-muted-foreground">
+                    {label(invitation.role)}, expires{" "}
+                    {new Date(invitation.expires_at).toLocaleDateString("en-GB", {
+                      day: "numeric",
+                      month: "long",
+                      timeZone: "UTC",
+                    })}
+                  </span>
                 </span>
                 <ConfirmDialog
                   trigger="Revoke"

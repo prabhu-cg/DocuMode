@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
-import { Button } from "@/components/ui/button";
+import { UserMenu } from "@/components/user-menu";
 import { getCurrentUser } from "@/modules/auth";
 import { signOut } from "./actions";
 
@@ -15,14 +15,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <Link href="/workspaces" className="focus-ring rounded-pill">
             <Wordmark />
           </Link>
-          {user && (
-            <form action={signOut} className="flex min-w-0 items-center gap-3">
-              <span className="truncate text-muted-foreground">{user.email}</span>
-              <Button type="submit" variant="outline" size="sm">
-                Sign out
-              </Button>
-            </form>
-          )}
+          {user && <UserMenu email={user.email ?? "?"} signOut={signOut} />}
         </div>
       </header>
       {children}

@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T14:23:02+00:00",
+  "title": "Design System: DocuMode",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Desk",
+        "canonical": "#fcfaf3",
+        "tonalRamp": [
+          "oklch(15% 0.009 94)",
+          "oklch(26% 0.009 94)",
+          "oklch(38% 0.009 94)",
+          "oklch(49% 0.009 94)",
+          "oklch(61% 0.009 94)",
+          "oklch(72% 0.009 94)",
+          "oklch(84% 0.009 94)",
+          "oklch(95% 0.009 94)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "card-foreground": {
+        "role": "neutral",
+        "displayName": "Card foreground",
+        "canonical": "#4d4a4d",
+        "tonalRamp": [
+          "oklch(15% 0.006 326)",
+          "oklch(26% 0.006 326)",
+          "oklch(38% 0.006 326)",
+          "oklch(49% 0.006 326)",
+          "oklch(61% 0.006 326)",
+          "oklch(72% 0.006 326)",
+          "oklch(84% 0.006 326)",
+          "oklch(95% 0.006 326)"
+        ]
+      },
+      "popover": {
+        "role": "neutral",
+        "displayName": "Popover paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "popover-foreground": {
+        "role": "neutral",
+        "displayName": "Popover foreground",
+        "canonical": "#4d4a4d",
+        "tonalRamp": [
+          "oklch(15% 0.006 326)",
+          "oklch(26% 0.006 326)",
+          "oklch(38% 0.006 326)",
+          "oklch(49% 0.006 326)",
+          "oklch(61% 0.006 326)",
+          "oklch(72% 0.006 326)",
+          "oklch(84% 0.006 326)",
+          "oklch(95% 0.006 326)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#353335",
+        "tonalRamp": [
+          "oklch(15% 0.004 326)",
+          "oklch(26% 0.004 326)",
+          "oklch(38% 0.004 326)",
+          "oklch(49% 0.004 326)",
+          "oklch(61% 0.004 326)",
+          "oklch(72% 0.004 326)",
+          "oklch(84% 0.004 326)",
+          "oklch(95% 0.004 326)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Soft charcoal",
+        "canonical": "#4d4a4d",
+        "tonalRamp": [
+          "oklch(15% 0.006 326)",
+          "oklch(26% 0.006 326)",
+          "oklch(38% 0.006 326)",
+          "oklch(49% 0.006 326)",
+          "oklch(61% 0.006 326)",
+          "oklch(72% 0.006 326)",
+          "oklch(84% 0.006 326)",
+          "oklch(95% 0.006 326)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "#f8f4e4",
+        "tonalRamp": [
+          "oklch(15% 0.022 95)",
+          "oklch(26% 0.022 95)",
+          "oklch(38% 0.022 95)",
+          "oklch(49% 0.022 95)",
+          "oklch(61% 0.022 95)",
+          "oklch(72% 0.022 95)",
+          "oklch(84% 0.022 95)",
+          "oklch(95% 0.022 95)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Grey",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Sand fill",
+        "canonical": "#f8f4e4",
+        "tonalRamp": [
+          "oklch(15% 0.022 95)",
+          "oklch(26% 0.022 95)",
+          "oklch(38% 0.022 95)",
+          "oklch(49% 0.022 95)",
+          "oklch(61% 0.022 95)",
+          "oklch(72% 0.022 95)",
+          "oklch(84% 0.022 95)",
+          "oklch(95% 0.022 95)"
+        ]
+      },
+      "secondary-foreground": {
+        "role": "neutral",
+        "displayName": "Secondary foreground",
+        "canonical": "#353335",
+        "tonalRamp": [
+          "oklch(15% 0.004 326)",
+          "oklch(26% 0.004 326)",
+          "oklch(38% 0.004 326)",
+          "oklch(49% 0.004 326)",
+          "oklch(61% 0.004 326)",
+          "oklch(72% 0.004 326)",
+          "oklch(84% 0.004 326)",
+          "oklch(95% 0.004 326)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Butter amber",
+        "canonical": "#e8b923",
+        "tonalRamp": [
+          "oklch(15% 0.157 89)",
+          "oklch(26% 0.157 89)",
+          "oklch(38% 0.157 89)",
+          "oklch(49% 0.157 89)",
+          "oklch(61% 0.157 89)",
+          "oklch(72% 0.157 89)",
+          "oklch(84% 0.157 89)",
+          "oklch(95% 0.157 89)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Deep amber",
+        "canonical": "#d4a615",
+        "tonalRamp": [
+          "oklch(15% 0.149 88)",
+          "oklch(26% 0.149 88)",
+          "oklch(38% 0.149 88)",
+          "oklch(49% 0.149 88)",
+          "oklch(61% 0.149 88)",
+          "oklch(72% 0.149 88)",
+          "oklch(84% 0.149 88)",
+          "oklch(95% 0.149 88)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "On amber",
+        "canonical": "#353335",
+        "tonalRamp": [
+          "oklch(15% 0.004 326)",
+          "oklch(26% 0.004 326)",
+          "oklch(38% 0.004 326)",
+          "oklch(49% 0.004 326)",
+          "oklch(61% 0.004 326)",
+          "oklch(72% 0.004 326)",
+          "oklch(84% 0.004 326)",
+          "oklch(95% 0.004 326)"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Butter wash",
+        "canonical": "#faf4df",
+        "tonalRamp": [
+          "oklch(15% 0.028 94)",
+          "oklch(26% 0.028 94)",
+          "oklch(38% 0.028 94)",
+          "oklch(49% 0.028 94)",
+          "oklch(61% 0.028 94)",
+          "oklch(72% 0.028 94)",
+          "oklch(84% 0.028 94)",
+          "oklch(95% 0.028 94)"
+        ]
+      },
+      "primary-text": {
+        "role": "primary",
+        "displayName": "Ochre",
+        "canonical": "#826400",
+        "tonalRamp": [
+          "oklch(15% 0.106 88)",
+          "oklch(26% 0.106 88)",
+          "oklch(38% 0.106 88)",
+          "oklch(49% 0.106 88)",
+          "oklch(61% 0.106 88)",
+          "oklch(72% 0.106 88)",
+          "oklch(84% 0.106 88)",
+          "oklch(95% 0.106 88)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Selection butter",
+        "canonical": "#faf4df",
+        "tonalRamp": [
+          "oklch(15% 0.028 94)",
+          "oklch(26% 0.028 94)",
+          "oklch(38% 0.028 94)",
+          "oklch(49% 0.028 94)",
+          "oklch(61% 0.028 94)",
+          "oklch(72% 0.028 94)",
+          "oklch(84% 0.028 94)",
+          "oklch(95% 0.028 94)"
+        ]
+      },
+      "accent-foreground": {
+        "role": "primary",
+        "displayName": "Selection ochre",
+        "canonical": "#826400",
+        "tonalRamp": [
+          "oklch(15% 0.106 88)",
+          "oklch(26% 0.106 88)",
+          "oklch(38% 0.106 88)",
+          "oklch(49% 0.106 88)",
+          "oklch(61% 0.106 88)",
+          "oklch(72% 0.106 88)",
+          "oklch(84% 0.106 88)",
+          "oklch(95% 0.106 88)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#ece5cc",
+        "tonalRamp": [
+          "oklch(15% 0.034 94)",
+          "oklch(26% 0.034 94)",
+          "oklch(38% 0.034 94)",
+          "oklch(49% 0.034 94)",
+          "oklch(61% 0.034 94)",
+          "oklch(72% 0.034 94)",
+          "oklch(84% 0.034 94)",
+          "oklch(95% 0.034 94)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong hairline",
+        "canonical": "#dccfa6",
+        "tonalRamp": [
+          "oklch(15% 0.056 93)",
+          "oklch(26% 0.056 93)",
+          "oklch(38% 0.056 93)",
+          "oklch(49% 0.056 93)",
+          "oklch(61% 0.056 93)",
+          "oklch(72% 0.056 93)",
+          "oklch(84% 0.056 93)",
+          "oklch(95% 0.056 93)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Field stroke",
+        "canonical": "#8a7f6e",
+        "tonalRamp": [
+          "oklch(15% 0.028 79)",
+          "oklch(26% 0.028 79)",
+          "oklch(38% 0.028 79)",
+          "oklch(49% 0.028 79)",
+          "oklch(61% 0.028 79)",
+          "oklch(72% 0.028 79)",
+          "oklch(84% 0.028 79)",
+          "oklch(95% 0.028 79)"
+        ]
+      },
+      "ring": {
+        "role": "primary",
+        "displayName": "Focus ochre",
+        "canonical": "#826400",
+        "tonalRamp": [
+          "oklch(15% 0.106 88)",
+          "oklch(26% 0.106 88)",
+          "oklch(38% 0.106 88)",
+          "oklch(49% 0.106 88)",
+          "oklch(61% 0.106 88)",
+          "oklch(72% 0.106 88)",
+          "oklch(84% 0.106 88)",
+          "oklch(95% 0.106 88)"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#146c43",
+        "tonalRamp": [
+          "oklch(15% 0.104 157)",
+          "oklch(26% 0.104 157)",
+          "oklch(38% 0.104 157)",
+          "oklch(49% 0.104 157)",
+          "oklch(61% 0.104 157)",
+          "oklch(72% 0.104 157)",
+          "oklch(84% 0.104 157)",
+          "oklch(95% 0.104 157)"
+        ]
+      },
+      "success-soft": {
+        "role": "status",
+        "displayName": "Success soft",
+        "canonical": "#e6f4ec",
+        "tonalRamp": [
+          "oklch(15% 0.018 161)",
+          "oklch(26% 0.018 161)",
+          "oklch(38% 0.018 161)",
+          "oklch(49% 0.018 161)",
+          "oklch(61% 0.018 161)",
+          "oklch(72% 0.018 161)",
+          "oklch(84% 0.018 161)",
+          "oklch(95% 0.018 161)"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "oklch(15% 0.108 73)",
+          "oklch(26% 0.108 73)",
+          "oklch(38% 0.108 73)",
+          "oklch(49% 0.108 73)",
+          "oklch(61% 0.108 73)",
+          "oklch(72% 0.108 73)",
+          "oklch(84% 0.108 73)",
+          "oklch(95% 0.108 73)"
+        ]
+      },
+      "warning-soft": {
+        "role": "status",
+        "displayName": "Warning soft",
+        "canonical": "#fdf3e0",
+        "tonalRamp": [
+          "oklch(15% 0.027 84)",
+          "oklch(26% 0.027 84)",
+          "oklch(38% 0.027 84)",
+          "oklch(49% 0.027 84)",
+          "oklch(61% 0.027 84)",
+          "oklch(72% 0.027 84)",
+          "oklch(84% 0.027 84)",
+          "oklch(95% 0.027 84)"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Info",
+        "canonical": "#1f5f9e",
+        "tonalRamp": [
+          "oklch(15% 0.120 252)",
+          "oklch(26% 0.120 252)",
+          "oklch(38% 0.120 252)",
+          "oklch(49% 0.120 252)",
+          "oklch(61% 0.120 252)",
+          "oklch(72% 0.120 252)",
+          "oklch(84% 0.120 252)",
+          "oklch(95% 0.120 252)"
+        ]
+      },
+      "info-soft": {
+        "role": "status",
+        "displayName": "Info soft",
+        "canonical": "#ebf3fb",
+        "tonalRamp": [
+          "oklch(15% 0.014 248)",
+          "oklch(26% 0.014 248)",
+          "oklch(38% 0.014 248)",
+          "oklch(49% 0.014 248)",
+          "oklch(61% 0.014 248)",
+          "oklch(72% 0.014 248)",
+          "oklch(84% 0.014 248)",
+          "oklch(95% 0.014 248)"
+        ]
+      },
+      "destructive": {
+        "role": "status",
+        "displayName": "Destructive",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "oklch(15% 0.178 29)",
+          "oklch(26% 0.178 29)",
+          "oklch(38% 0.178 29)",
+          "oklch(49% 0.178 29)",
+          "oklch(61% 0.178 29)",
+          "oklch(72% 0.178 29)",
+          "oklch(84% 0.178 29)",
+          "oklch(95% 0.178 29)"
+        ]
+      },
+      "destructive-soft": {
+        "role": "status",
+        "displayName": "Destructive soft",
+        "canonical": "#fdeceb",
+        "tonalRamp": [
+          "oklch(15% 0.019 22)",
+          "oklch(26% 0.019 22)",
+          "oklch(38% 0.019 22)",
+          "oklch(49% 0.019 22)",
+          "oklch(61% 0.019 22)",
+          "oklch(72% 0.019 22)",
+          "oklch(84% 0.019 22)",
+          "oklch(95% 0.019 22)"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "#35333566",
+        "tonalRamp": [
+          "oklch(15% 0.004 326)",
+          "oklch(26% 0.004 326)",
+          "oklch(38% 0.004 326)",
+          "oklch(49% 0.004 326)",
+          "oklch(61% 0.004 326)",
+          "oklch(72% 0.004 326)",
+          "oklch(84% 0.004 326)",
+          "oklch(95% 0.004 326)"
+        ]
+      },
+      "device-bezel": {
+        "role": "neutral",
+        "displayName": "Bezel",
+        "canonical": "#353335",
+        "tonalRamp": [
+          "oklch(15% 0.004 326)",
+          "oklch(26% 0.004 326)",
+          "oklch(38% 0.004 326)",
+          "oklch(49% 0.004 326)",
+          "oklch(61% 0.004 326)",
+          "oklch(72% 0.004 326)",
+          "oklch(84% 0.004 326)",
+          "oklch(95% 0.004 326)"
+        ]
+      },
+      "device-deck": {
+        "role": "neutral",
+        "displayName": "Deck",
+        "canonical": "#d9d4c7",
+        "tonalRamp": [
+          "oklch(15% 0.018 90)",
+          "oklch(26% 0.018 90)",
+          "oklch(38% 0.018 90)",
+          "oklch(49% 0.018 90)",
+          "oklch(61% 0.018 90)",
+          "oklch(72% 0.018 90)",
+          "oklch(84% 0.018 90)",
+          "oklch(95% 0.018 90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Home headline from 640px."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Other marketing page headlines and prices."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Marketing section titles from 640px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Application page titles and row names."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Marketing introductions and dialog titles."
+      },
+      "copy": {
+        "displayName": "Copy",
+        "purpose": "Marketing body text."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, list and column titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Application text, controls and tables."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, badges, headers."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Token names, property names, invitation links."
+      }
+    },
+    "darkTheme": {
+      "background": "#141312",
+      "foreground": "#faf8f2",
+      "ink": "#e6e2da",
+      "card": "#1c1b19",
+      "card-foreground": "#e6e2da",
+      "popover": "#1c1b19",
+      "popover-foreground": "#e6e2da",
+      "primary": "#e8b923",
+      "primary-hover": "#f0c94a",
+      "primary-foreground": "#353335",
+      "primary-soft": "#2a2410",
+      "primary-text": "#f0c94a",
+      "secondary": "#262420",
+      "secondary-foreground": "#faf8f2",
+      "muted": "#262420",
+      "muted-foreground": "#a8a399",
+      "accent": "#2a2410",
+      "accent-foreground": "#f0c94a",
+      "surface": "#181716",
+      "border": "#2e2b26",
+      "border-strong": "#433e35",
+      "input": "#7d7569",
+      "ring": "#f0c94a",
+      "success": "#7ee2ab",
+      "success-soft": "#10281c",
+      "warning": "#f5c26b",
+      "warning-soft": "#2b2110",
+      "info": "#8cc2f5",
+      "info-soft": "#10202e",
+      "destructive": "#ff9d95",
+      "destructive-soft": "#2e1513",
+      "scrim": "#00000066",
+      "device-bezel": "#000000",
+      "device-deck": "#433e35"
+    },
+    "shadows": [
+      {
+        "name": "raised",
+        "value": "0 2px 4px -1px #1b1a1a0f, 0 8px 24px -6px #1b1a1a24",
+        "purpose": "Confirmation dialog."
+      },
+      {
+        "name": "drawer",
+        "value": "-12px 0 40px -12px #1b1a1a33",
+        "purpose": "Side drawer; defined, not yet used."
+      },
+      {
+        "name": "device",
+        "value": "0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40",
+        "purpose": "Marketing home laptop only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Control state transitions."
+      },
+      {
+        "name": "ledger-tint",
+        "value": "500ms",
+        "purpose": "Changed cells in the truth ledger."
+      },
+      {
+        "name": "press-scale",
+        "value": "0.98",
+        "purpose": "Pressed controls."
+      },
+      {
+        "name": "duration-overlay",
+        "value": "200ms",
+        "purpose": "Overlays; defined, not yet used."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Marketing entrance, scroll story and questions list."
+      },
+      {
+        "name": "hero-rise",
+        "value": "800ms; delays 0, 90, 200ms",
+        "purpose": "Marketing home entrance, text."
+      },
+      {
+        "name": "hero-lift",
+        "value": "1100ms after 260ms",
+        "purpose": "Marketing home entrance, laptop."
+      },
+      {
+        "name": "story-arrive",
+        "value": "450ms; clip 600ms; 60ms per row",
+        "purpose": "Scroll story values wiping in."
+      },
+      {
+        "name": "story-fade",
+        "value": "250ms",
+        "purpose": "Scroll story state cross-fade."
+      },
+      {
+        "name": "disclosure",
+        "value": "300ms",
+        "purpose": "Questions open, close and chevron."
+      },
+      {
+        "name": "story-pin",
+        "value": "min-width 64rem, min-height 44rem, no reduced motion; 320vh track",
+        "purpose": "When the laptop pins."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "description": "The one filled action in a view.",
+      "html": "<button class=\"ds-btn-primary\">Get started</button>",
+      "css": ".ds-btn-primary { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; height: 2.5rem; padding: 0 1.25rem; border-radius: 9999px; border: 1px solid transparent; font-size: .875rem; font-weight: 600; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms, scale 150ms; background: var(--primary, #e8b923); color: var(--primary-foreground, #353335); } .ds-btn-primary:hover { background: var(--primary-hover, #d4a615); } .ds-btn-primary:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); border-color: var(--ring, #826400); outline: none; } .ds-btn-primary:active { scale: .98; }",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "description": "Every other action.",
+      "html": "<button class=\"ds-btn-outline\">Explore features</button>",
+      "css": ".ds-btn-outline { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; height: 2.5rem; padding: 0 1.25rem; border-radius: 9999px; border: 1px solid transparent; font-size: .875rem; font-weight: 600; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms, scale 150ms; background: var(--background, #ffffff); color: var(--foreground, #353335); border-color: var(--border-strong, #dccfa6); } .ds-btn-outline:hover { background: var(--muted, #f8f4e4); } .ds-btn-outline:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); border-color: var(--ring, #826400); outline: none; } .ds-btn-outline:active { scale: .98; }",
+      "refersTo": "button-outline"
+    },
+    {
+      "name": "Destructive button",
+      "kind": "button",
+      "description": "Outline with red text, never solid red.",
+      "html": "<button class=\"ds-btn-destructive\">Remove</button>",
+      "css": ".ds-btn-destructive { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; height: 2.5rem; padding: 0 1.25rem; border-radius: 9999px; border: 1px solid transparent; font-size: .875rem; font-weight: 600; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms, scale 150ms; background: var(--background, #ffffff); color: var(--destructive, #b3261e); border-color: var(--border-strong, #dccfa6); } .ds-btn-destructive:hover { background: var(--destructive-soft, #fdeceb); } .ds-btn-destructive:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); border-color: var(--ring, #826400); outline: none; } .ds-btn-destructive:active { scale: .98; }",
+      "refersTo": "button-destructive"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "description": "Labelled 40px field.",
+      "html": "<label class=\"ds-field\">Email address<input type=\"email\"></label>",
+      "css": ".ds-field { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: .5rem; font-size: .75rem; font-weight: 600; color: var(--foreground, #353335); } .ds-field input { height: 2.5rem; padding: 0 .75rem; border: 1px solid var(--input, #8a7f6e); border-radius: .5rem; background: var(--background, #ffffff); color: var(--foreground, #353335); font: 400 .875rem 'DM Sans', sans-serif; } .ds-field input:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); border-color: var(--ring, #826400); outline: none; }",
+      "refersTo": "input"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Pill items; current is butter.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Features</a><a href=\"#\">Pricing</a></nav>",
+      "css": ".ds-nav { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; display: flex; gap: .25rem; font-size: .875rem; } .ds-nav a { padding: .5rem .75rem; border-radius: 9999px; color: var(--foreground, #353335); text-decoration: none; } .ds-nav a:hover { background: var(--muted, #f8f4e4); } .ds-nav a[aria-current] { background: var(--accent, #faf4df); color: var(--accent-foreground, #826400); font-weight: 600; } .ds-nav a:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); border-color: var(--ring, #826400); outline: none; }",
+      "refersTo": "nav-item"
+    },
+    {
+      "name": "Status badges",
+      "kind": "chip",
+      "description": "State is always written in words.",
+      "html": "<span class=\"ds-badge ds-ok\">Kept</span> <span class=\"ds-badge ds-warn\">To review</span> <span class=\"ds-badge ds-plan\">Planned</span>",
+      "css": ".ds-badge { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; height: 1.25rem; padding: 0 .5rem; border-radius: 9999px; border: 1px solid transparent; font-size: .75rem; font-weight: 600; } .ds-ok { background: var(--success-soft, #e6f4ec); color: var(--success, #146c43); } .ds-warn { background: var(--warning-soft, #fdf3e0); color: var(--warning, #8a5a00); } .ds-plan { border-color: var(--border-strong, #dccfa6); color: var(--foreground, #353335); }",
+      "refersTo": "badge"
+    },
+    {
+      "name": "List card",
+      "kind": "card",
+      "description": "Ruled rows in one flat container.",
+      "html": "<ul class=\"ds-list\"><li><a href=\"#\"><strong>Web system</strong><span>No description</span></a></li><li><a href=\"#\"><strong>App system</strong><span>No description</span></a></li></ul>",
+      "css": ".ds-list { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; list-style: none; margin: 0; padding: 0; border: 1px solid var(--border, #ece5cc); border-radius: 1.25rem; background: var(--card, #ffffff); overflow: hidden; font-size: .875rem; } .ds-list li + li { border-top: 1px solid var(--border, #ece5cc); } .ds-list a { display: block; padding: 1rem; text-decoration: none; color: var(--muted-foreground, #6b6b6b); } .ds-list a:hover { background: var(--muted, #f8f4e4); } .ds-list strong { display: block; font-size: .9375rem; font-weight: 600; color: var(--foreground, #353335); } .ds-list span { display: block; }",
+      "refersTo": "card"
+    },
+    {
+      "name": "Truth ledger row",
+      "kind": "custom",
+      "description": "Source, record and writing kept apart; absence drawn as a gap.",
+      "html": "<div class=\"ds-ledger\"><div><small>The file said</small><span class=\"ds-gap\">The file has none</span></div><div><small>DocuMode holds</small><span class=\"ds-gap\">Marked unavailable</span></div><div class=\"ds-authored\"><small>You wrote</small>The main way to move a task forward.</div></div>",
+      "css": ".ds-ledger { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border, #ece5cc); border-radius: 1.25rem; overflow: hidden; background: var(--card, #ffffff); color: var(--foreground, #353335); font-size: .875rem; } .ds-ledger > div { padding: 1rem; } .ds-ledger > div + div { border-left: 1px solid var(--border, #ece5cc); } .ds-ledger small { display: block; margin-bottom: .5rem; font-size: .75rem; font-weight: 600; color: var(--muted-foreground, #6b6b6b); } .ds-authored { background: var(--surface, #fcfaf3); } .ds-gap { display: inline-block; padding: .25rem .5rem; border: 1px dashed var(--input, #8a7f6e); border-radius: .5rem; color: var(--muted-foreground, #6b6b6b); }"
+    },
+    {
+      "name": "Confirmation dialog",
+      "kind": "custom",
+      "description": "Paper body, desk footer; destructive actions only.",
+      "html": "<div class=\"ds-dialog\"><div class=\"ds-body\"><h2>Revoke this invitation?</h2><p>The link will stop working.</p></div><div class=\"ds-foot\"><button>Cancel</button><button class=\"ds-danger\">Revoke</button></div></div>",
+      "css": ".ds-dialog { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; max-width: 28rem; border: 1px solid var(--border, #ece5cc); border-radius: 1.25rem; overflow: hidden; background: var(--popover, #ffffff); box-shadow: 0 2px 4px -1px #1b1a1a0f, 0 8px 24px -6px #1b1a1a24; font-size: .875rem; color: var(--muted-foreground, #6b6b6b); } .ds-body { padding: 1.5rem; } .ds-body h2 { font-family: Newsreader, Georgia, serif; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 .5rem; font-size: 1.125rem; color: var(--foreground, #353335); } .ds-body p { margin: 0; } .ds-foot { display: flex; justify-content: flex-end; gap: .5rem; padding: 1rem 1.5rem; border-top: 1px solid var(--border, #ece5cc); background: var(--surface, #fcfaf3); } .ds-foot button { height: 2.5rem; padding: 0 1.25rem; border-radius: 9999px; border: 1px solid var(--border-strong, #dccfa6); background: var(--background, #ffffff); color: var(--foreground, #353335); font-weight: 600; } .ds-foot .ds-danger { color: var(--destructive, #b3261e); } .ds-foot button:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); border-color: var(--ring, #826400); outline: none; }"
+    },
+    {
+      "name": "Device frame",
+      "kind": "custom",
+      "refersTo": "device-lid",
+      "description": "Marketing home only: the one resting object with a shadow.",
+      "html": "<div class=\"ds-device\"><div class=\"ds-lid\"><div class=\"ds-screen\">Button component</div></div><div class=\"ds-base\"><span></span></div></div>",
+      "css": ".ds-device { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; padding: 0 2.5rem; } .ds-lid { padding: .75rem; border-radius: 1.25rem 1.25rem 0 0; background: var(--device-bezel, #353335); box-shadow: 0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40; } .ds-screen { min-height: 8rem; padding: .5rem 1rem; border-radius: .5rem; background: var(--card, #ffffff); color: var(--foreground, #353335); font-size: .9375rem; font-weight: 600; } .ds-base { display: flex; justify-content: center; height: .875rem; margin: 0 -2.5rem; border-radius: 0 0 1.25rem 1.25rem; background: var(--device-deck, #d9d4c7); box-shadow: 0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40; } .ds-base span { width: 7rem; height: .375rem; border-radius: 0 0 .5rem .5rem; background: var(--device-bezel, #353335); opacity: .25; }"
+    },
+    {
+      "name": "Questions list",
+      "kind": "custom",
+      "description": "Ruled native disclosures on the marketing home page.",
+      "html": "<details class=\"ds-faq\"><summary>Can I use DocuMode today?<svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 6 4 4 4-4\"/></svg></summary><p>Not yet.</p></details>",
+      "css": ".ds-faq { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; border-top: 1px solid var(--border, #ece5cc); border-bottom: 1px solid var(--border, #ece5cc); color: var(--ink, #4d4a4d); } .ds-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; list-style: none; cursor: pointer; border-radius: .5rem; font-weight: 600; color: var(--foreground, #353335); } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); } .ds-faq svg { width: 1rem; height: 1rem; flex: none; color: var(--muted-foreground, #6b6b6b); } .ds-faq[open] svg { rotate: 180deg; } .ds-faq p { margin: 0; padding-bottom: 1.25rem; } @media (prefers-reduced-motion: no-preference) { .ds-faq svg { transition: rotate 300ms cubic-bezier(0.16, 1, 0.3, 1); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Desk and paper",
+    "overview": "DocuMode looks like a working document laid on a warm desk. White paper carries content, a pale butter desk carries chrome and alternate bands, and hairlines do the separating. One amber accent marks the main action. Headlines are set in a serif; everything people operate or read at length is in a plain sans.\n\nThe product keeps source data, its own record and human writing apart, and the visual system makes those differences visible: columns stay aligned, a missing fact is drawn as a gap, and a pending change is tinted and labelled. Marketing pages and signed-in screens share the same tokens and components; marketing is set larger and airier, the application tighter and narrower.\n\nThis record describes the built code. The approved brand decisions live in `docs/brand-implementation.md`, which is binding; token values live in `src/styles/tokens.css`.",
+    "keyCharacteristics": [
+      "White paper, butter desk, one amber accent.",
+      "Flat at rest: a hairline and a change of ground (one marketing exception, the laptop).",
+      "Hairline-ruled rows and columns for lists and comparisons.",
+      "Pill controls, 8px fields, 20px containers.",
+      "Newsreader for headlines, DM Sans for the rest, DM Mono for technical strings.",
+      "Sentence case, plain British English."
+    ],
+    "rules": [
+      {
+        "name": "The Fill-Only Amber Rule",
+        "body": "Amber is a ground, never text. Accent text is ochre.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Primary Rule",
+        "body": "One filled primary button per view. Header calls to action and repeated choices (such as plan columns) are outline buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Source Rule",
+        "body": "Colour literals live only in `src/styles/tokens.css`. Tailwind's default colour and shadow palettes are removed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Heading Rule",
+        "body": "Every `h1`, `h2` and `.font-display` is Newsreader 500 at -0.02em, whatever weight or tracking a utility adds. A heading that is really a small label (card titles in the application, legal subheads) opts out explicitly with `font-sans`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono For Machines Rule",
+        "body": "DM Mono is for strings a machine would read: token names, property names and invitation links.",
+        "section": "typography"
+      },
+      {
+        "name": "The Centred Opening Exception",
+        "body": "Marketing site only. Headings are left-aligned, except the home hero, the opening band of every other marketing page, and closing call-to-action bands, which are centred. The home headline alone is two-tone: charcoal first line, ochre (`primary-text`) second line. Form fields and their notes stay left-aligned inside a centred close. Application screens stay left-aligned.",
+        "section": "layout"
+      },
+      {
+        "name": "The Leaves-The-Page Rule",
+        "body": "A shadow is allowed only on something that leaves the page plane.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Device Exception",
+        "body": "Marketing site only. The charcoal laptop is the one resting object with a shadow. It does not license shadows on cards, previews or application screens.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Marketing Story Exception",
+        "body": "Marketing site only, and only these three:\n\n- **One hero entrance** on load: headline lines and the text block rise and unclip (800ms; delays 0, 90 and 200ms) and the laptop lifts into place (1100ms after 260ms).\n- **One pinned scroll story**: record and authored values wipe in (450ms, clip 600ms, 60ms per row) and other states cross-fade (250ms).\n- **Questions open and close** (300ms, chevron included) where the browser supports it; elsewhere they toggle.\n\nAll use `ease-out-expo` and run only when motion is allowed. Application screens keep state feedback only.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do take every colour, radius, shadow and control height from the tokens.",
+      "Do separate content with hairlines and a change between paper and desk.",
+      "Do keep one filled primary per view and make the rest outline or ghost.",
+      "Do show missing data as a labelled dashed box and a pending change as a warning tint with a text badge.",
+      "Do label anything unbuilt as planned or as a preview.",
+      "Do write in sentence case.",
+      "Do keep visible focus and 4.5:1 text contrast in both themes (3:1 for field and focus colours).",
+      "Do keep the centred openings and closes, the entrance and scroll story, and the device shadow to the marketing site, within their named exceptions."
+    ],
+    "donts": [
+      "Don't use amber as text colour.",
+      "Don't add gradients, glows or a second accent. The hard-stop desk and paper split behind the home laptop is two flat grounds, not a licence for blends.",
+      "Don't put shadows on cards or anything resting on the page; the marketing laptop is the only exception.",
+      "Don't make a destructive action a solid red block.",
+      "Don't invent a logo, icon mark or substitute symbol for the wordmark.",
+      "Don't write colour literals outside `src/styles/tokens.css`.",
+      "Don't signal a state by colour alone; pair it with words."
+    ]
+  }
+}

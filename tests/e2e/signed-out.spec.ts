@@ -2,9 +2,8 @@ import { expect, test } from "@playwright/test";
 
 // None of these send email or write data.
 
-test("sends a visitor from the home page to sign in", async ({ page }) => {
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/sign-in/);
+test("offers sign-in from the website", async ({ page }) => {
+  await page.goto("/sign-in");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign in");
   await expect(page.getByLabel("Email address")).toHaveAttribute("type", "email");
 });

@@ -2,9 +2,8 @@
 
 Turns design-system source files into structured, editable documentation. _Working product name._
 
-**Status: Phase 1 (accounts and workspaces).** Email-link sign-in, workspaces, members, copy-link
-invitations and design-system management. Importing is not built yet. `/foundation` shows a UI
-reference sheet.
+**Status:** marketing website, accounts and workspaces are built. Importing and everything after it
+is not. Product facts are in [PRODUCT.md](PRODUCT.md). `/foundation` shows a UI reference sheet (not served in production).
 
 ## Requirements
 
@@ -37,6 +36,20 @@ First e2e run: `npx playwright install chromium`.
 `test:live` writes to that Supabase project: it creates temporary users and workspaces and deletes
 them afterwards. Their audit events remain, because the log is append-only.
 
+## Website
+
+Pages are in `src/app/(marketing)/`. Claims, plan prices and feature statuses live in
+`src/content/`; change a status only when something ships and is open to people.
+
+Waitlist sign-ups and contact messages are stored in `waitlist_entries` and `contact_messages`. Read
+them in the Supabase dashboard (Table Editor).
+
+With `GITHUB_ISSUES_TOKEN` and `GITHUB_ISSUES_REPO` set, each new contact message also opens an
+issue labelled `contact`, holding only the topic and record id, because the repository is public. At
+most 20 a day. Waitlist sign-ups open nothing.
+
+`NEXT_PUBLIC_SITE_URL` also sets canonical URLs, the sitemap and social image addresses.
+
 ## Sign-in setup
 
 In Supabase under **Authentication → URL Configuration**, set the Site URL to your origin and allow
@@ -46,12 +59,14 @@ before inviting real users.
 
 ## Environment variables
 
-| Name                                   | Visibility      | Purpose                                       |
-| -------------------------------------- | --------------- | --------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | public          | Canonical origin. Defaults to localhost       |
-| `NEXT_PUBLIC_SUPABASE_URL`             | public          | Supabase project URL                          |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public          | Publishable (or legacy anon) key              |
-| `SUPABASE_SECRET_KEY`                  | **server only** | Secret (or legacy service_role). Bypasses RLS |
+| Name                                   | Visibility      | Purpose                                         |
+| -------------------------------------- | --------------- | ----------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                 | public          | Canonical origin. Defaults to localhost         |
+| `NEXT_PUBLIC_SUPABASE_URL`             | public          | Supabase project URL                            |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public          | Publishable (or legacy anon) key                |
+| `SUPABASE_SECRET_KEY`                  | **server only** | Secret (or legacy service_role). Bypasses RLS   |
+| `GITHUB_ISSUES_TOKEN`                  | **server only** | Optional. Issues-only token for contact notices |
+| `GITHUB_ISSUES_REPO`                   | server only     | Optional. `owner/name` of the repository        |
 
 `NEXT_PUBLIC_*` values are inlined at build time: rebuild after changing them. A privileged key
 placed in the publishable variable is rejected at runtime, but by then it is already in the bundle,

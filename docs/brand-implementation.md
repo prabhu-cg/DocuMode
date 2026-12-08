@@ -12,7 +12,7 @@ technically sophisticated, enterprise-ready.
 - Colour system, light and dark: white **paper**, butter **desk** for chrome, one amber accent.
 - Amber is a fill only. Accent text is ochre (`primary-text`); text on amber is charcoal.
 - Pill buttons, 8px inputs, ~11px menus, 20px cards.
-- Flat at rest: depth is a hairline and a change of ground; shadows only for overlays.
+- Flat at rest: depth is a hairline and a change of ground; shadows only for overlays (the website's laptop is the one exception, below).
 - Selection is butter (`accent`), hover is sand (`muted`).
 - Destructive actions are outlined with red text. One filled primary per view.
 - Sentence case. No gradients, glows or second accent.
@@ -24,15 +24,38 @@ technically sophisticated, enterprise-ready.
 
 ## Differences from the reference
 
-| Reference                          | DocuMode                           | Why                                       |
-| ---------------------------------- | ---------------------------------- | ----------------------------------------- |
-| No monospace face                  | DM Mono for token names and values | Technical content; same family as DM Sans |
-| Display 72px from `sm`             | Display 48px token only            | No marketing site yet                     |
-| 3px focus ring at 40% (inputs 30%) | One 3px ring at 45%                | One consistent state                      |
-| `--shadow-card`, `--shadow-device` | Omitted                            | Flat cards; no device mockup              |
-| Flat 40% scrim                     | `--scrim` token added              | Centralise it                             |
+| Reference                                     | DocuMode                           | Why                                       |
+| --------------------------------------------- | ---------------------------------- | ----------------------------------------- |
+| No monospace face                             | DM Mono for token names and values | Technical content; same family as DM Sans |
+| Marketing section titles 36px, 48px from `sm` | `text-section` 36px                | One step is enough                        |
+| 3px focus ring at 40% (inputs 30%)            | One 3px ring at 45%                | One consistent state                      |
+| `--shadow-card`                               | Omitted                            | Flat cards                                |
+| Flat 40% scrim                                | `--scrim` token added              | Centralise it                             |
 
-Not carried over: Yedara's logo, laptop mockup, marketing patterns and product components.
+Not carried over: Yedara's logo and product components. A laptop drawing and some marketing
+patterns were added to the website later (see below).
+
+## Website
+
+Marketing adds `text-copy` 16, `text-section` 36, `text-hero` 72 and `spacing-section`. Bands
+alternate desk and paper. No logo or favicon exists; an empty data icon is declared.
+
+The home page was recomposed on 8 December 2026, following the product owner's other site, Ordo.
+These are exceptions for the public website only:
+
+- Centred hero with the second headline line in ochre; page heroes and closing bands centred.
+- A laptop drawing (`device-bezel`, `device-deck`, `shadow-device`) is the one resting object with a
+  shadow, straddling a hard desk and paper split.
+- One hero entrance on load and one pinned scroll story (Read, Record, Write, Import again). Phones,
+  short windows, reduced motion and no JavaScript get an unpinned, finished state.
+- Alternating feature rows with small made-up previews, and a questions accordion.
+
+## Application collections
+
+Workspaces and design systems follow the product owner's SiteNest layout: title and count with one
+primary "New" button, a three-column card grid ending in a dashed tile, and a dashed empty state.
+Creating happens in a dialog; rename is inline on the card; delete is confirmed. Card actions appear
+on hover or focus, and always on touch screens. The header has an initial-avatar account menu.
 
 ## Logo
 
@@ -49,7 +72,7 @@ All in `src/styles/tokens.css`, the only file allowed to contain colour literals
 | Typography  | `font-sans`, `font-display`, `font-mono`; `text-label` 12, `body` 14, `title` 15, `lead` 18, `headline` 28, `display` 48                                                                                                                                                         |
 | Spacing     | 4px grid; `gutter`, `gutter-lg`, `sidebar`, `control(-xs, -sm, -lg)`                                                                                                                                                                                                             |
 | Radius      | `rounded-input`, `-menu`, `-card`, `-pill`                                                                                                                                                                                                                                       |
-| Shadow      | `shadow-raised`, `shadow-drawer`                                                                                                                                                                                                                                                 |
+| Shadow      | `shadow-raised`, `shadow-drawer`, `shadow-device` (website)                                                                                                                                                                                                                      |
 | Borders     | `--border-width`, `border`, `border-strong`, `input`                                                                                                                                                                                                                             |
 | Layout      | `max-w-prose`, `-marketing`, `-app`                                                                                                                                                                                                                                              |
 | Breakpoints | `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536                                                                                                                                                                                                                             |

@@ -10,6 +10,7 @@ const TABLES = [
   "component_properties",
   "component_variants",
   "components",
+  "contact_messages",
   "design_systems",
   "doc_blocks",
   "doc_pages",
@@ -20,6 +21,7 @@ const TABLES = [
   "sources",
   "subscriptions",
   "tokens",
+  "waitlist_entries",
   "workspace_invitations",
   "workspace_members",
   "workspaces",
@@ -342,6 +344,29 @@ describe("invitations", () => {
   });
 });
 
+describe("website submissions", () => {
+  it.each(["waitlist_entries", "contact_messages"])(
+    "keeps %s from every client role",
+    async (table) => {
+      for (const actor of ["anon", alice] as const) {
+        await expect(ctx.as(actor, `select * from public.${table}`)).rejects.toThrow(
+          /permission denied/,
+        );
+        await expect(ctx.as(actor, `delete from public.${table}`)).rejects.toThrow(
+          /permission denied/,
+        );
+      }
+    },
+  );
+
+  it("stores one waitlist entry per address", async () => {
+    const insert = "insert into public.waitlist_entries (email, source) values ($1, 'home')";
+    await ctx.as("service_role", insert, ["a@example.com"]);
+    await expect(ctx.as("service_role", insert, ["a@example.com"])).rejects.toThrow(/duplicate/);
+    await expect(ctx.as("service_role", insert, ["A@example.com"])).rejects.toThrow(/check/);
+  });
+});
+
 describe("passwords", () => {
   const read = "select encrypted_password from auth.users where id = $1";
 
@@ -410,6 +435,10 @@ describe("integrity", () => {
   });
 
   it("deletes a whole workspace, keeping its audit trail", async () => {
+    const refused = await ctx.as(adam, "delete from public.workspaces where id = $1 returning id", [
+      wsA,
+    ]);
+    expect(refused.rows).toEqual([]);
     const removed = await ctx.as(alice, "delete from public.workspaces where id = $1", [wsA]);
     expect(removed.affectedRows).toBe(1);
     for (const table of ["design_systems", "sources", "import_snapshots", "workspace_members"]) {
