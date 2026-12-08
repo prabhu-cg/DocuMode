@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Wordmark } from "@/components/brand/wordmark";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,8 @@ import { cn } from "@/lib/utils";
 
 /** Phase 0 placeholder: a reference sheet for the UI foundation. Not the marketing site. */
 export default function FoundationPage() {
+  // An internal reference sheet: not part of the public site.
+  if (process.env.VERCEL_ENV === "production") notFound();
   return (
     <>
       <header className="border-b bg-surface">

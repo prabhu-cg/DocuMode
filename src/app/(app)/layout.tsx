@@ -17,7 +17,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           </Link>
           {user && (
             <form action={signOut} className="flex min-w-0 items-center gap-3">
-              <span className="truncate text-muted-foreground">{user.email}</span>
+              <span className="hidden truncate text-muted-foreground sm:block">{user.email}</span>
               <Button type="submit" variant="outline" size="sm">
                 Sign out
               </Button>

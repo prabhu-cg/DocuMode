@@ -44,12 +44,20 @@ docs/
 | `export`         | Export services                     | Contract                                   |
 | `billing`        | Billing and entitlements            | Contract                                   |
 | `audit`          | Audit history                       | `recordAuditEvent`                         |
+| `leads`          | Website submissions                 | Waitlist and contact                       |
 
 "Contract" means types only: there is no behaviour behind it yet.
 
 **Boundary rules.** Import another module only through `@/modules/<name>` (lint-enforced).
 Source-specific code lives only inside an adapter. `lib/` does not depend on routes or on
 domain modules, except `canonical` types.
+
+## Website
+
+`app/(marketing)` is public and indexable; everything else is `noindex`. Pages render per request
+(the nonce policy requires it) and load no analytics or third-party scripts. The `leads` module
+stores waitlist and contact submissions through the service role, after validation, a honeypot check
+and rate limits.
 
 ## Request flow for changes
 

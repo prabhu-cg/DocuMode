@@ -9,6 +9,10 @@ export const RATE_LIMITS = {
   invite: { limit: 30, windowSeconds: 3_600 },
   upload: { limit: 20, windowSeconds: 3_600 },
   importStart: { limit: 10, windowSeconds: 3_600 },
+  waitlist: { limit: 5, windowSeconds: 3_600 },
+  contact: { limit: 3, windowSeconds: 3_600 },
+  contactByIp: { limit: 8, windowSeconds: 3_600 },
+  contactIssue: { limit: 20, windowSeconds: 86_400 },
   export: { limit: 30, windowSeconds: 3_600 },
 } as const;
 

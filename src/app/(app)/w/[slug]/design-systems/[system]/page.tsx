@@ -32,11 +32,11 @@ export default async function DesignSystemPage({
       </Button>
       <PageHeader title={system.name} description={system.description} />
       <p className="mb-8 text-muted-foreground">
-        Importing from design tools arrives in the next phase.
+        Nothing has been imported. Importing from a Figma link is not available yet.
       </p>
       {hasAtLeast(role, "editor") && (
         <Card className="mb-6">
-          <h2 className="text-title">Details</h2>
+          <h2 className="font-sans text-title">Details</h2>
           <ActionForm
             action={updateDesignSystemAction.bind(null, workspace.slug, system.slug)}
             className="flex flex-col items-start gap-3 *:w-full"

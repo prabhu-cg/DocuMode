@@ -140,6 +140,18 @@
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 500;
 
+  /* Marketing sizes: 16px body, section titles, and the 72px hero from `sm` */
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.6;
+  --text-section: 2.25rem;
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.02em;
+  --text-section--font-weight: 500;
+  --text-hero: 4.5rem;
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.025em;
+  --text-hero--font-weight: 500;
+
   /* Spacing: 4px grid, plus named layout steps */
   --spacing: 0.25rem;
   --spacing-gutter: 1rem;
@@ -149,6 +161,7 @@
   --spacing-control-sm: 2.25rem;
   --spacing-control: 2.5rem;
   --spacing-control-lg: 3rem;
+  --spacing-section: 5rem;
 
   /* Layout containers */
   --container-prose: 48rem;

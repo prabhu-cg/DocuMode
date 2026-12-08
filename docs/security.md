@@ -31,6 +31,16 @@ The "leaked password protection" advisor warning does not apply while no passwor
 - The token is in the URL path, so it can appear in hosting logs. It is useless without access to
   the invited mailbox.
 
+## Website forms
+
+Server-side validation; honeypot; rate limits per hashed network and email address; one waitlist
+row per address; repeated contact messages stored once. Tables have RLS and no client access.
+Success is shown only after the row is stored (or already was). Not covered: CAPTCHA or bot
+detection, notification email, retention and deletion tooling.
+
+Contact notices go to a **public** issue tracker: topic and record id only (enforced by the
+function's parameter type and a test). The token must be limited to issues on one repository.
+
 ## Workspace isolation (Done, against PGlite)
 
 RLS on every table, anonymous access revoked, column-level update grants, composite tenant

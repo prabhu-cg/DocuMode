@@ -103,6 +103,6 @@ test("two accounts stay isolated until one invites the other", async ({ browser 
     await alice.page.getByRole("button", { name: "Delete design system" }).click();
     await alice.page.getByRole("button", { name: "Delete", exact: true }).click();
     await expect(alice.page).toHaveURL(spaceA);
-    await expect(alice.page.getByText("No design systems yet")).toBeVisible();
+    await expect(alice.page.getByText("A design system holds")).toBeVisible();
   });
 });

@@ -24,15 +24,22 @@ technically sophisticated, enterprise-ready.
 
 ## Differences from the reference
 
-| Reference                          | DocuMode                           | Why                                       |
-| ---------------------------------- | ---------------------------------- | ----------------------------------------- |
-| No monospace face                  | DM Mono for token names and values | Technical content; same family as DM Sans |
-| Display 72px from `sm`             | Display 48px token only            | No marketing site yet                     |
-| 3px focus ring at 40% (inputs 30%) | One 3px ring at 45%                | One consistent state                      |
-| `--shadow-card`, `--shadow-device` | Omitted                            | Flat cards; no device mockup              |
-| Flat 40% scrim                     | `--scrim` token added              | Centralise it                             |
+| Reference                                     | DocuMode                           | Why                                       |
+| --------------------------------------------- | ---------------------------------- | ----------------------------------------- |
+| No monospace face                             | DM Mono for token names and values | Technical content; same family as DM Sans |
+| Marketing section titles 36px, 48px from `sm` | `text-section` 36px                | One step is enough                        |
+| 3px focus ring at 40% (inputs 30%)            | One 3px ring at 45%                | One consistent state                      |
+| `--shadow-card`, `--shadow-device`            | Omitted                            | Flat cards; no device mockup              |
+| Flat 40% scrim                                | `--scrim` token added              | Centralise it                             |
 
 Not carried over: Yedara's logo, laptop mockup, marketing patterns and product components.
+
+## Website
+
+Marketing adds `text-copy` 16, `text-section` 36, `text-hero` 72 and `spacing-section`. Bands
+alternate desk and paper. Content sits in hairline-ruled rows rather than card grids. The one
+signature element is the three-column ledger (file, record, writing): gaps are dashed boxes and a
+pending change is amber-tinted. No logo or favicon exists; an empty data icon is declared.
 
 ## Logo
 

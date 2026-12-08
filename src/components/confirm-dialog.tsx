@@ -32,7 +32,7 @@ export function ConfirmDialog({
         <AlertDialog.Overlay className="fixed inset-0 z-40 bg-scrim" />
         <AlertDialog.Content className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-card border bg-popover text-popover-foreground shadow-raised">
           <div className="flex flex-col gap-2 p-6">
-            <AlertDialog.Title className="font-display text-title text-foreground">
+            <AlertDialog.Title className="font-display text-lead break-words text-foreground">
               {title}
             </AlertDialog.Title>
             <AlertDialog.Description className="text-muted-foreground">

@@ -31,8 +31,9 @@ export function WorkspaceNav({
     >
       {/* Native disclosure: switching needs no script and is keyboard accessible. */}
       <details key={pathname} className="mb-3 rounded-menu border bg-background">
-        <summary className="focus-ring cursor-pointer rounded-menu px-3 py-2 font-semibold break-words text-foreground">
-          {current.name}
+        <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-3 rounded-menu px-3 py-2 [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 font-semibold break-words text-foreground">{current.name}</span>
+          <span className="shrink-0 text-label text-primary-text">Switch</span>
         </summary>
         <ul className="border-t p-1">
           {workspaces.map((workspace) => (

@@ -1,45 +1,50 @@
 # Roadmap
 
-Proposed. Phases 2 onwards are not yet specified by the product owner.
+Phase 0 and Phase 1 follow the product owner's briefs. Later steps are proposals.
 
-| Phase                      | Outcome                                                         |
-| -------------------------- | --------------------------------------------------------------- |
-| **0. Foundation**          | Architecture, schema, RLS, canonical model, tokens (this phase) |
-| 1. Accounts and workspaces | Sign-in, workspaces, members, design-system CRUD, app shell     |
-| 2. First import            | Upload flow, job processing, Figma adapter, snapshots           |
-| 3. Generation and editing  | Generated pages, block editor, ordering                         |
-| 4. Preview and publishing  | Versioned publications, public sites                            |
-| 5. Change review           | Reimport diff, accept or reject                                 |
-| 6. Export                  | Documentation and developer-ready data                          |
-| 7. Billing                 | Plans and entitlements                                          |
-| Later                      | More source adapters                                            |
+| Step                    | Outcome                                        | State    |
+| ----------------------- | ---------------------------------------------- | -------- |
+| Phase 0. Foundation     | Architecture, schema, security, tokens         | Done     |
+| Accounts and workspaces | Sign-in, members, invitations, design systems  | Done     |
+| Phase 1. Website        | Public pages, waitlist, contact, SEO           | Built    |
+| Phase 2. First import   | Figma by link: connect, read, snapshot, review | Proposed |
+| Generation and editing  | Generated pages, block editor                  | Proposed |
+| Publishing              | Versioned publications, public sites           | Proposed |
+| Later                   | Change review, export, billing, more sources   | Proposed |
 
-## Before Phase 1
+## Phase 2: settle these first
 
-- [x] Typography confirmed: Newsreader headlines.
-- [x] Foreign keys indexed (migration `20261208000200`).
-- [x] Supabase project created and migrations applied.
-- [x] GitHub repository created and CI passing.
+Tracked in [issue 4](https://github.com/prabhu-cg/DocuMode/issues/4). Decided: personal access token
+first; built and tested with a free Starter seat, so mostly against saved sample responses.
+
+- **Access:** a Figma OAuth app (recommended) or a personal access token per user. Tokens must be
+  encrypted at rest.
+- **Limits:** Figma limits file requests by seat type and by the plan that owns the file. View and
+  Collab seats, and Starter files, get very few per month. Check the current table:
+  https://developers.figma.com/docs/rest-api/rate-limits
+- **Variables:** Figma's Variables REST API requires a full seat in an Enterprise organisation.
+  Everyone else needs an exported token JSON file or a plugin for variables.
+
+## Before opening to the public
+
+- [ ] Connect an email provider (needs a domain), then switch sign-in links to codes.
+- [ ] Add the GitHub token so contact messages open an issue; decide how waitlist sign-ups are noticed.
+- [ ] Replace the privacy and terms placeholders with reviewed text.
+- [ ] Approve a name, logo and favicon.
+- [ ] Use a separate Supabase project for development.
+
+## Done
+
+- [x] Waitlist and contact forms tested against the hosted project (9 December 2026).
+- [x] Newsreader headlines confirmed.
+- [x] Passwords disabled; isolation, invitations and the password attack tested live.
+- [x] GitHub connected to Vercel; merges to `main` deploy to production.
 
 ## Open product decisions
 
-- Which Figma route, and which Figma plan users are assumed to have.
-- Plan tiers and limits.
-- Data region and retention requirements.
-- Final name and logo.
+Plan tiers and limits; data region and retention; final name and logo.
 
-Decided: passwordless email links (codes once an email provider is connected); invitations by
-copyable link; Google sign-in parked.
-
-## Phase 1 status
-
-Built: sign-in and sign-out, workspaces, members, invitations, design systems, generated types,
-guard tests.
-
-Remaining:
-
-- [x] Phase 1 migrations applied to the hosted project; types regenerated.
-- [x] Live tests pass: isolation, invitations and the password attack (8 December 2026).
-- [ ] Connect an email provider, then switch links to codes.
+Decided: passwordless email links; invitations by copyable link; Google sign-in parked; Figma files
+arrive by link.
 
 Deferred: theme toggle, workspace rename and delete, account deletion, display names.
