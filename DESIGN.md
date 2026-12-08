@@ -34,6 +34,8 @@ colors:
   destructive: "#b3261e"
   destructive-soft: "#fdeceb"
   scrim: "#35333566"
+  device-bezel: "#353335"
+  device-deck: "#d9d4c7"
 typography:
   hero:
     fontFamily: "Newsreader, Georgia, serif"
@@ -160,6 +162,14 @@ components:
   nav-item-current:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.accent-foreground}"
+  device-lid:
+    backgroundColor: "{colors.device-bezel}"
+    rounded: "{rounded.card}"
+    padding: "0.75rem"
+  device-base:
+    backgroundColor: "{colors.device-deck}"
+    rounded: "{rounded.card}"
+    height: "0.875rem"
 ---
 
 # Design System: DocuMode
@@ -177,7 +187,7 @@ This record describes the built code. The approved brand decisions live in `docs
 **Key Characteristics:**
 
 - White paper, butter desk, one amber accent.
-- Flat at rest: a hairline and a change of ground.
+- Flat at rest: a hairline and a change of ground (one marketing exception, the laptop).
 - Hairline-ruled rows and columns for lists and comparisons.
 - Pill controls, 8px fields, 20px containers.
 - Newsreader for headlines, DM Sans for the rest, DM Mono for technical strings.
@@ -201,6 +211,10 @@ A warm, near-monochrome set of whites, creams and charcoals with a single amber.
 - **Charcoal** (`foreground`): headings and emphasised text. **Soft Charcoal** (`ink`): default body text. **Grey** (`muted-foreground`): notes, captions, placeholders.
 - **Hairline** (`border`): every default rule and container edge. **Strong Hairline** (`border-strong`): outline buttons, outline badges, rules that open a column or step.
 - **Field Stroke** (`input`): form field borders and dashed gap boxes.
+
+### Device (marketing site only)
+
+- **Bezel** (`device-bezel`) and **Deck** (`device-deck`): the lid and base of the drawn laptop on the home page. They are not general neutrals.
 
 ### Status
 
@@ -228,7 +242,7 @@ Light and dark (warm charcoal) are both defined in `src/styles/tokens.css` under
 
 ### Hierarchy
 
-- **Hero** (500, 72px, 1.0): home headline from 640px; it uses the section size below that.
+- **Hero** (500, 72px, 1.0): home headline from 640px; it uses the section size below that. Its second line is ochre (see The Centred Opening Exception).
 - **Display** (500, 48px, 1.0): headline of every other marketing page, and large prices.
 - **Section** (500, 36px, 1.15): marketing section titles from 640px; headline size below that.
 - **Headline** (500, 28px, 1.25): application page titles, centred-card titles, plan, integration and principle names, step numerals.
@@ -251,19 +265,25 @@ Body paragraphs are limited by the 48rem prose measure. Headlines on marketing p
 A 4px spacing grid with named steps for gutters, control heights, section padding and the sidebar.
 
 - **Marketing:** centred container of 72rem with 16px gutters, 32px from 1024px. Full-width bands alternate desk and paper, each separated by a hairline, with 64px vertical padding and 80px from 640px. The header is 64px and sticky.
-- **Marketing composition:** left-aligned headings; two-part splits (3:2 in the hero, 2:3 on feature groups); lists as ruled rows with aligned columns; sequences and plans as ruled columns.
+- **Marketing composition:** left-aligned section headings; two-part splits (2:3 on feature groups and the questions list; equal halves, alternating sides, on the home feature rows from 1024px); lists as ruled rows with aligned columns; sequences and plans as ruled columns.
+- **Home opening:** a centred desk hero, then the laptop (up to 60rem wide from 1024px) across a hard split, desk for the top 9rem and paper below.
 - **Application:** 64px desk header, 288px sidebar from 1024px (stacked above content below that), content area up to 87.5rem with 40px vertical padding, and page content held to the 48rem prose measure. A page header sits 32px above its content; stacked cards sit 24px apart.
 - **Signed-out screens:** one card up to 24rem, centred on desk beneath the wordmark.
-- **Breakpoints:** 640, 768, 1024, 1280 and 1536px. Columns collapse to one below 768px; the full marketing navigation appears from 1024px.
+- **Breakpoints:** 640, 768, 1024, 1280 and 1536px. Columns collapse to one below 768px (home feature rows below 1024px); the full marketing navigation appears from 1024px.
+
+### Named Rules
+
+**The Centred Opening Exception.** Marketing site only. Headings are left-aligned, except the home hero, the opening band of every other marketing page, and closing call-to-action bands, which are centred. The home headline alone is two-tone: charcoal first line, ochre (`primary-text`) second line. Form fields and their notes stay left-aligned inside a centred close. Application screens stay left-aligned.
 
 ## Elevation & Depth
 
-Flat. Depth is a hairline plus a change between paper and desk. Cards, rows and previews carry no shadow.
+Flat. Depth is a hairline plus a change between paper and desk. Cards, rows and previews carry no shadow. The one resting shadow is the marketing laptop.
 
 ### Shadow Vocabulary
 
 - **Raised** (`box-shadow: 0 2px 4px -1px #1b1a1a0f, 0 8px 24px -6px #1b1a1a24`): the confirmation dialog, over the scrim.
 - **Drawer** (`box-shadow: -12px 0 40px -12px #1b1a1a33`): defined for a side drawer; no component uses it yet.
+- **Device** (`shadow-device`, `box-shadow: 0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40`): the lid and base of the home laptop, from 1024px. Nothing else.
 
 The marketing header is the one translucent surface: paper at 90% with a backdrop blur, over a hairline.
 
@@ -271,9 +291,13 @@ The marketing header is the one translucent surface: paper at 90% with a backdro
 
 **The Leaves-The-Page Rule.** A shadow is allowed only on something that leaves the page plane.
 
+**The One Device Exception.** Marketing site only. The charcoal laptop is the one resting object with a shadow. It does not license shadows on cards, previews or application screens.
+
 ## Shapes
 
 Radius follows the role of the object: pills for buttons, badges, navigation items and segmented controls; 8px for inputs, selects, textareas, gap boxes and preview frames; about 11px for menus; 20px for cards, dialogs and large previews; about 5px for swatches and small focus targets.
+
+The home laptop has a 20px-cornered lid with a square bottom edge, an 8px screen, and a base 40px wider on each side with 20px lower corners and a shallow thumb recess. Below 1024px it is a plain 20px panel with a hairline.
 
 Rules are 1px. A 2px strong hairline opens a numbered step, and a plan column when plans are stacked. A dashed border means something is absent.
 
@@ -312,17 +336,35 @@ Only destructive actions interrupt. Paper body with a serif title, desk footer w
 
 ### Truth ledger
 
-The signature element of the marketing site: one 20px container holding a table of facts under three aligned columns, "The file said", "DocuMode holds" and "You wrote". The authored column sits on desk. A missing fact is a dashed box with grey text saying why. A segmented control switches between "First import" and "Import again"; changed source and record cells tint `warning-soft` over 500ms with a "To review" badge, and authored text stays put with a "Kept" badge. Below 768px each fact stacks and every value carries its column name. A caption states that it is a preview with made-up data.
+The signature element of the marketing site: a table of facts under three aligned columns, "The file said", "DocuMode holds" and "You wrote", shown on the laptop screen. The authored column sits on desk. A missing fact is a dashed box with grey text saying why; a value not yet reached reads "Not recorded yet" or "Nothing written yet". Four small pill buttons, "Read", "Record", "Write" and "Import again", choose the state; the pressed one is butter. At "Import again", changed source and record cells tint `warning-soft` over 500ms, the changed record gains a "To review" badge, and authored text stays put with a "Kept" badge. Both states of a cell share one grid area, so the screen does not change size. Below 768px each fact stacks and every value carries its column name. A caption states that it is a preview with made-up data and that importing is not built.
+
+### Scroll story
+
+Marketing home only. From 1024px wide and 704px tall, with motion allowed, the laptop sticks in the viewport over a 320vh track and scrolling advances the four ledger states; the buttons scroll to the matching position. A one-line caption in lead size follows the state. Otherwise it is unpinned and the buttons switch states directly, starting at "Write". Without scripting the buttons are removed and the state after the second import is shown.
+
+### Questions list
+
+Native disclosures as hairline-ruled rows: a 16px semibold question, a 16px drawn chevron in grey that turns over when open, and the answer held to the prose measure.
 
 ### Product previews
 
-Illustrations are built in markup from the real tokens, not as screenshots, and each says in its caption that it shows planned behaviour.
+Illustrations are built in markup from the real tokens, not as screenshots, in 20px hairline frames. The page says nearby that they use made-up data and what is planned: the home feature rows carry a status badge beside each preview, and the laptop and documentation page have captions.
 
 ### Wordmark
 
 The name typeset in bold DM Sans. There is no logo, mark or favicon.
 
+### Motion
+
 Motion is limited to state feedback; reduced-motion preference collapses all transitions and animations.
+
+**The Marketing Story Exception.** Marketing site only, and only these three:
+
+- **One hero entrance** on load: headline lines and the text block rise and unclip (800ms; delays 0, 90 and 200ms) and the laptop lifts into place (1100ms after 260ms).
+- **One pinned scroll story**: record and authored values wipe in (450ms, clip 600ms, 60ms per row) and other states cross-fade (250ms).
+- **Questions open and close** (300ms, chevron included) where the browser supports it; elsewhere they toggle.
+
+Arrivals use `ease-out-expo`; departures are short linear fades. All run only when motion is allowed. Application screens keep state feedback only.
 
 ## Do's and Don'ts
 
@@ -335,12 +377,13 @@ Motion is limited to state feedback; reduced-motion preference collapses all tra
 - **Do** label anything unbuilt as planned or as a preview.
 - **Do** write in sentence case.
 - **Do** keep visible focus and 4.5:1 text contrast in both themes (3:1 for field and focus colours).
+- **Do** keep the centred openings and closes, the entrance and scroll story, and the device shadow to the marketing site, within their named exceptions.
 
 ### Don't:
 
 - **Don't** use amber as text colour.
-- **Don't** add gradients, glows or a second accent.
-- **Don't** put shadows on cards or anything resting on the page.
+- **Don't** add gradients, glows or a second accent. The hard-stop desk and paper split behind the home laptop is two flat grounds, not a licence for blends.
+- **Don't** put shadows on cards or anything resting on the page; the marketing laptop is the only exception.
 - **Don't** make a destructive action a solid red block.
 - **Don't** invent a logo, icon mark or substitute symbol for the wordmark.
 - **Don't** write colour literals outside `src/styles/tokens.css`.

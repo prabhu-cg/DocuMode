@@ -35,8 +35,8 @@ export function SectionHeading({ title, children }: { title: string; children?: 
 export function PageHero({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="bg-surface">
-      <div className={cn(CONTAINER, "py-16 sm:py-section")}>
-        <h1 className="max-w-prose text-display text-balance">{title}</h1>
+      <div className={cn(CONTAINER, "flex flex-col items-center py-16 text-center sm:py-section")}>
+        <h1 className="max-w-3xl text-display text-balance">{title}</h1>
         <div className="mt-5 max-w-prose text-copy text-pretty sm:text-lead">{children}</div>
       </div>
     </div>

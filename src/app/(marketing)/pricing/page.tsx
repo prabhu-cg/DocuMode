@@ -62,11 +62,11 @@ export default function PricingPage() {
         </div>
       </Band>
 
-      <Band tone="desk" id="waitlist">
+      <Band tone="desk" id="waitlist" className="flex flex-col items-center text-center">
         <SectionHeading title="Tell us you are interested">
           Joining the waitlist does not commit you to a plan or a price.
         </SectionHeading>
-        <div className="mt-8 text-body">
+        <div className="mt-8 flex w-full justify-center text-left text-body">
           <WaitlistForm source="pricing" />
         </div>
       </Band>

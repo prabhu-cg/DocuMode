@@ -40,12 +40,12 @@ export default function AboutPage() {
         </ul>
       </Band>
 
-      <Band tone="desk">
+      <Band tone="desk" className="flex flex-col items-center text-center">
         <SectionHeading title="Where it is now">
           DocuMode is early and not yet open to the public. The features page shows what is built,
           and we would like to hear how you document your system today.
         </SectionHeading>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg">
             <Link href="/contact">Tell us how you work</Link>
           </Button>

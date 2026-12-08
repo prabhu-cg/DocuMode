@@ -13,16 +13,15 @@ Proof: only the product's own mechanism; no customers, figures or testimonials. 
 
 ## Direction contract
 
-THESIS: One component told three ways (the file said, DocuMode holds, you wrote), with gaps shown as gaps. Refuses the headline-over-screenshot-over-card-grid arrangement.
-OWN-WORLD: Approved Butter system: butter desk, white paper, hairline ruled rows, amber for the one primary and for "changed", Newsreader headlines, DM Sans text, DM Mono for token names only.
-STORY: Documentation goes stale and loses its authorship; DocuMode keeps source, record and writing apart; join the waitlist.
-FIRST VIEWPORT: Large left-aligned headline on desk with lead and two actions (primary Get started) beside it; directly beneath, the three-column Button ledger on paper, its headings visible without scrolling.
-FORM: Three aligned truth columns, surface roll candidate 6; seed cd10be93. Signature interaction: "Import again" changes the file column, queues the change for review, and leaves written text untouched.
+THESIS: Watch one component become documentation, with source, record and writing kept apart. Composition pinned by the user to their own site, Ordo; refuses a static wall of text rows.
+OWN-WORLD: Approved Butter system: desk and paper, hairlines, one amber primary, ochre second headline line, Newsreader headlines, a charcoal laptop that is the only resting object with a shadow.
+STORY: Documentation drifts and loses authorship; DocuMode reads, records, keeps your writing; join the waitlist.
+FIRST VIEWPORT: Centred two-tone headline, lead, Get started (primary) and Explore features, the laptop's top edge rising across the desk and paper split.
+FORM: seed: none (pinned). "Which parts of Ordo should the DocuMode home page borrow?" -> "Centred two-tone hero, Laptop product shot, Visual feature rows, FAQ and centred close". Signature motion: pinned laptop whose screen advances Read, Record, Write, Import again with scroll. Unanswered, taken as recommended: scroll story; ledger inside the laptop.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-## Roll record
+## Resting states
 
-Output of `impeccable concept-seed --scope surface --mode persuade`, 8 December 2026:
-"SURFACE CONCEPT SEED (key: cd10be93; mode: persuade; source: api ...)" and
-"DEALT INDICES: 5, 6, 1 (index 5 leads)". Candidates offered: 5 status ledger, 6 three sources of
-truth, 1 annotated page. The user chose 6 (answer: optionId "provenance").
+Phones, short windows and reduced motion do not pin: they rest on "Write", with "Import again" one
+tap away. Without JavaScript the post-import state shows. Motion also includes FAQ height and the
+changed row's tint, beyond transform, opacity and clip-path.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T13:34:46+00:00",
+  "generatedAt": "2026-12-08T14:23:02+00:00",
   "title": "Design System: DocuMode",
   "extensions": {
     "colorMeta": {
@@ -483,6 +483,36 @@
           "oklch(84% 0.004 326)",
           "oklch(95% 0.004 326)"
         ]
+      },
+      "device-bezel": {
+        "role": "neutral",
+        "displayName": "Bezel",
+        "canonical": "#353335",
+        "tonalRamp": [
+          "oklch(15% 0.004 326)",
+          "oklch(26% 0.004 326)",
+          "oklch(38% 0.004 326)",
+          "oklch(49% 0.004 326)",
+          "oklch(61% 0.004 326)",
+          "oklch(72% 0.004 326)",
+          "oklch(84% 0.004 326)",
+          "oklch(95% 0.004 326)"
+        ]
+      },
+      "device-deck": {
+        "role": "neutral",
+        "displayName": "Deck",
+        "canonical": "#d9d4c7",
+        "tonalRamp": [
+          "oklch(15% 0.018 90)",
+          "oklch(26% 0.018 90)",
+          "oklch(38% 0.018 90)",
+          "oklch(49% 0.018 90)",
+          "oklch(61% 0.018 90)",
+          "oklch(72% 0.018 90)",
+          "oklch(84% 0.018 90)",
+          "oklch(95% 0.018 90)"
+        ]
       }
     },
     "typographyMeta": {
@@ -559,7 +589,9 @@
       "info-soft": "#10202e",
       "destructive": "#ff9d95",
       "destructive-soft": "#2e1513",
-      "scrim": "#00000066"
+      "scrim": "#00000066",
+      "device-bezel": "#000000",
+      "device-deck": "#433e35"
     },
     "shadows": [
       {
@@ -571,6 +603,11 @@
         "name": "drawer",
         "value": "-12px 0 40px -12px #1b1a1a33",
         "purpose": "Side drawer; defined, not yet used."
+      },
+      {
+        "name": "device",
+        "value": "0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40",
+        "purpose": "Marketing home laptop only."
       }
     ],
     "motion": [
@@ -597,7 +634,37 @@
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Defined, not yet used."
+        "purpose": "Marketing entrance, scroll story and questions list."
+      },
+      {
+        "name": "hero-rise",
+        "value": "800ms; delays 0, 90, 200ms",
+        "purpose": "Marketing home entrance, text."
+      },
+      {
+        "name": "hero-lift",
+        "value": "1100ms after 260ms",
+        "purpose": "Marketing home entrance, laptop."
+      },
+      {
+        "name": "story-arrive",
+        "value": "450ms; clip 600ms; 60ms per row",
+        "purpose": "Scroll story values wiping in."
+      },
+      {
+        "name": "story-fade",
+        "value": "250ms",
+        "purpose": "Scroll story state cross-fade."
+      },
+      {
+        "name": "disclosure",
+        "value": "300ms",
+        "purpose": "Questions open, close and chevron."
+      },
+      {
+        "name": "story-pin",
+        "value": "min-width 64rem, min-height 44rem, no reduced motion; 320vh track",
+        "purpose": "When the laptop pins."
       }
     ],
     "breakpoints": [
@@ -693,6 +760,21 @@
       "description": "Paper body, desk footer; destructive actions only.",
       "html": "<div class=\"ds-dialog\"><div class=\"ds-body\"><h2>Revoke this invitation?</h2><p>The link will stop working.</p></div><div class=\"ds-foot\"><button>Cancel</button><button class=\"ds-danger\">Revoke</button></div></div>",
       "css": ".ds-dialog { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; max-width: 28rem; border: 1px solid var(--border, #ece5cc); border-radius: 1.25rem; overflow: hidden; background: var(--popover, #ffffff); box-shadow: 0 2px 4px -1px #1b1a1a0f, 0 8px 24px -6px #1b1a1a24; font-size: .875rem; color: var(--muted-foreground, #6b6b6b); } .ds-body { padding: 1.5rem; } .ds-body h2 { font-family: Newsreader, Georgia, serif; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 .5rem; font-size: 1.125rem; color: var(--foreground, #353335); } .ds-body p { margin: 0; } .ds-foot { display: flex; justify-content: flex-end; gap: .5rem; padding: 1rem 1.5rem; border-top: 1px solid var(--border, #ece5cc); background: var(--surface, #fcfaf3); } .ds-foot button { height: 2.5rem; padding: 0 1.25rem; border-radius: 9999px; border: 1px solid var(--border-strong, #dccfa6); background: var(--background, #ffffff); color: var(--foreground, #353335); font-weight: 600; } .ds-foot .ds-danger { color: var(--destructive, #b3261e); } .ds-foot button:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); border-color: var(--ring, #826400); outline: none; }"
+    },
+    {
+      "name": "Device frame",
+      "kind": "custom",
+      "refersTo": "device-lid",
+      "description": "Marketing home only: the one resting object with a shadow.",
+      "html": "<div class=\"ds-device\"><div class=\"ds-lid\"><div class=\"ds-screen\">Button component</div></div><div class=\"ds-base\"><span></span></div></div>",
+      "css": ".ds-device { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; padding: 0 2.5rem; } .ds-lid { padding: .75rem; border-radius: 1.25rem 1.25rem 0 0; background: var(--device-bezel, #353335); box-shadow: 0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40; } .ds-screen { min-height: 8rem; padding: .5rem 1rem; border-radius: .5rem; background: var(--card, #ffffff); color: var(--foreground, #353335); font-size: .9375rem; font-weight: 600; } .ds-base { display: flex; justify-content: center; height: .875rem; margin: 0 -2.5rem; border-radius: 0 0 1.25rem 1.25rem; background: var(--device-deck, #d9d4c7); box-shadow: 0 2px 4px -1px #1b1a1a14, 0 40px 80px -24px #1b1a1a40; } .ds-base span { width: 7rem; height: .375rem; border-radius: 0 0 .5rem .5rem; background: var(--device-bezel, #353335); opacity: .25; }"
+    },
+    {
+      "name": "Questions list",
+      "kind": "custom",
+      "description": "Ruled native disclosures on the marketing home page.",
+      "html": "<details class=\"ds-faq\"><summary>Can I use DocuMode today?<svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 6 4 4 4-4\"/></svg></summary><p>Not yet.</p></details>",
+      "css": ".ds-faq { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; border-top: 1px solid var(--border, #ece5cc); border-bottom: 1px solid var(--border, #ece5cc); color: var(--ink, #4d4a4d); } .ds-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; list-style: none; cursor: pointer; border-radius: .5rem; font-weight: 600; color: var(--foreground, #353335); } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #826400) 45%, transparent); } .ds-faq svg { width: 1rem; height: 1rem; flex: none; color: var(--muted-foreground, #6b6b6b); } .ds-faq[open] svg { rotate: 180deg; } .ds-faq p { margin: 0; padding-bottom: 1.25rem; } @media (prefers-reduced-motion: no-preference) { .ds-faq svg { transition: rotate 300ms cubic-bezier(0.16, 1, 0.3, 1); } }"
     }
   ],
   "narrative": {
@@ -700,7 +782,7 @@
     "overview": "DocuMode looks like a working document laid on a warm desk. White paper carries content, a pale butter desk carries chrome and alternate bands, and hairlines do the separating. One amber accent marks the main action. Headlines are set in a serif; everything people operate or read at length is in a plain sans.\n\nThe product keeps source data, its own record and human writing apart, and the visual system makes those differences visible: columns stay aligned, a missing fact is drawn as a gap, and a pending change is tinted and labelled. Marketing pages and signed-in screens share the same tokens and components; marketing is set larger and airier, the application tighter and narrower.\n\nThis record describes the built code. The approved brand decisions live in `docs/brand-implementation.md`, which is binding; token values live in `src/styles/tokens.css`.",
     "keyCharacteristics": [
       "White paper, butter desk, one amber accent.",
-      "Flat at rest: a hairline and a change of ground.",
+      "Flat at rest: a hairline and a change of ground (one marketing exception, the laptop).",
       "Hairline-ruled rows and columns for lists and comparisons.",
       "Pill controls, 8px fields, 20px containers.",
       "Newsreader for headlines, DM Sans for the rest, DM Mono for technical strings.",
@@ -733,9 +815,24 @@
         "section": "typography"
       },
       {
+        "name": "The Centred Opening Exception",
+        "body": "Marketing site only. Headings are left-aligned, except the home hero, the opening band of every other marketing page, and closing call-to-action bands, which are centred. The home headline alone is two-tone: charcoal first line, ochre (`primary-text`) second line. Form fields and their notes stay left-aligned inside a centred close. Application screens stay left-aligned.",
+        "section": "layout"
+      },
+      {
         "name": "The Leaves-The-Page Rule",
         "body": "A shadow is allowed only on something that leaves the page plane.",
         "section": "elevation"
+      },
+      {
+        "name": "The One Device Exception",
+        "body": "Marketing site only. The charcoal laptop is the one resting object with a shadow. It does not license shadows on cards, previews or application screens.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Marketing Story Exception",
+        "body": "Marketing site only, and only these three:\n\n- **One hero entrance** on load: headline lines and the text block rise and unclip (800ms; delays 0, 90 and 200ms) and the laptop lifts into place (1100ms after 260ms).\n- **One pinned scroll story**: record and authored values wipe in (450ms, clip 600ms, 60ms per row) and other states cross-fade (250ms).\n- **Questions open and close** (300ms, chevron included) where the browser supports it; elsewhere they toggle.\n\nAll use `ease-out-expo` and run only when motion is allowed. Application screens keep state feedback only.",
+        "section": "components"
       }
     ],
     "dos": [
@@ -745,12 +842,13 @@
       "Do show missing data as a labelled dashed box and a pending change as a warning tint with a text badge.",
       "Do label anything unbuilt as planned or as a preview.",
       "Do write in sentence case.",
-      "Do keep visible focus and 4.5:1 text contrast in both themes (3:1 for field and focus colours)."
+      "Do keep visible focus and 4.5:1 text contrast in both themes (3:1 for field and focus colours).",
+      "Do keep the centred openings and closes, the entrance and scroll story, and the device shadow to the marketing site, within their named exceptions."
     ],
     "donts": [
       "Don't use amber as text colour.",
-      "Don't add gradients, glows or a second accent.",
-      "Don't put shadows on cards or anything resting on the page.",
+      "Don't add gradients, glows or a second accent. The hard-stop desk and paper split behind the home laptop is two flat grounds, not a licence for blends.",
+      "Don't put shadows on cards or anything resting on the page; the marketing laptop is the only exception.",
       "Don't make a destructive action a solid red block.",
       "Don't invent a logo, icon mark or substitute symbol for the wordmark.",
       "Don't write colour literals outside `src/styles/tokens.css`.",

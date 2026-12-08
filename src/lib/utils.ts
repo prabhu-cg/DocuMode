@@ -7,7 +7,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: ["label", "body", "title", "copy", "lead", "headline", "section", "display", "hero"],
       radius: ["input", "menu", "card", "pill"],
-      shadow: ["raised", "drawer"],
+      shadow: ["raised", "drawer", "device"],
     },
   },
 });

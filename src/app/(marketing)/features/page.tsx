@@ -21,7 +21,7 @@ export default function FeaturesPage() {
           opened yet. Everything else is planned and says so.
         </p>
         <nav aria-label="Feature areas" className="mt-6">
-          <ul className="flex flex-wrap gap-2 text-body">
+          <ul className="flex flex-wrap justify-center gap-2 text-body">
             {FEATURE_GROUPS.map((group) => (
               <li key={group.id}>
                 <Link
@@ -58,11 +58,11 @@ export default function FeaturesPage() {
         </Band>
       ))}
 
-      <Band tone="desk" id="waitlist">
+      <Band tone="desk" id="waitlist" className="flex flex-col items-center text-center">
         <SectionHeading title="Hear when more is ready">
           Join the waitlist and we will write when planned features open for testing.
         </SectionHeading>
-        <div className="mt-8 text-body">
+        <div className="mt-8 flex w-full justify-center text-left text-body">
           <WaitlistForm source="features" />
         </div>
       </Band>

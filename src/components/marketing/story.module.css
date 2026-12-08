@@ -1,0 +1,206 @@
+/*
+ * The scroll story. States are chosen by `data-step` on the stage. From `md` up, every state of a
+ * cell reserves its space, so the device never changes size; stacked rows on phones do not.
+ *
+ * Without a step (phones, reduced motion): the finished "Write" state. Without scripting: the
+ * state after importing again, since no button could reach it.
+ */
+
+.stack {
+  display: grid;
+  position: relative;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+.pending,
+.after {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.stage[data-step="0"] .arrive[data-from="1"],
+.stage[data-step="0"] .arrive[data-from="2"],
+.stage[data-step="1"] .arrive[data-from="2"] {
+  visibility: hidden;
+  opacity: 0;
+  translate: -0.75rem 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.stage[data-step="0"] .pending[data-from="1"],
+.stage[data-step="0"] .pending[data-from="2"],
+.stage[data-step="1"] .pending[data-from="2"],
+.stage[data-step="3"] .after {
+  visibility: visible;
+  opacity: 1;
+}
+
+.stage[data-step="3"] .changing {
+  background: var(--warning-soft);
+}
+
+@media (max-width: 47.99rem) {
+  /* Hidden states take no room in the stacked layout. */
+  .pending,
+  .after {
+    position: absolute;
+  }
+  .stage[data-step="0"] .pending[data-from="1"],
+  .stage[data-step="0"] .pending[data-from="2"],
+  .stage[data-step="1"] .pending[data-from="2"],
+  .stage[data-step="3"] .after {
+    position: static;
+  }
+  /* The rows collapse at once here, so do not fade text over what moves up. */
+  .stage:not([data-step="3"]) .after {
+    transition: none;
+  }
+}
+
+@media (scripting: none) {
+  /* Controls that need script, and the caption that follows them, are removed. */
+  .scripted {
+    display: none !important;
+  }
+  .after {
+    position: static;
+    visibility: visible;
+    opacity: 1;
+  }
+  .changing {
+    background: var(--warning-soft);
+  }
+}
+
+/*
+ * A transition is taken from the state being entered. Arrivals are staggered by row; departures
+ * are quick and together, and `visibility` holds until the fade has been seen.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    /* Starts as this row's placeholder finishes leaving, so the two never overlap. */
+    --start: calc(var(--row-delay) + 80ms);
+    clip-path: inset(0 0 0 0);
+    transition:
+      opacity 450ms var(--ease-out-expo) var(--start),
+      translate 450ms var(--ease-out-expo) var(--start),
+      clip-path 600ms var(--ease-out-expo) var(--start),
+      visibility 0s linear var(--start);
+  }
+  .stage[data-step="0"] .arrive[data-from="1"],
+  .stage[data-step="0"] .arrive[data-from="2"],
+  .stage[data-step="1"] .arrive[data-from="2"] {
+    transition:
+      opacity 180ms linear,
+      translate 180ms linear,
+      clip-path 180ms linear,
+      visibility 0s linear 180ms;
+  }
+  /* The placeholder leaves just as its row's value starts to arrive. */
+  .pending {
+    transition:
+      opacity 80ms linear var(--row-delay),
+      visibility 0s linear calc(var(--row-delay) + 80ms);
+  }
+  /* And returns only after the value has gone. */
+  .stage[data-step="0"] .pending[data-from="1"],
+  .stage[data-step="0"] .pending[data-from="2"],
+  .stage[data-step="1"] .pending[data-from="2"] {
+    transition:
+      opacity 150ms linear 180ms,
+      visibility 0s linear 180ms;
+  }
+  .after {
+    transition:
+      opacity 200ms linear,
+      visibility 0s linear 200ms;
+  }
+  .stage[data-step="3"] .after {
+    transition:
+      opacity 250ms var(--ease-out-expo),
+      visibility 0s;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+  .track {
+    height: 320vh;
+  }
+  /* Sticks centred in the viewport, but sits directly under the hero before that. */
+  .pin {
+    position: sticky;
+    top: max(4.5rem, calc(50vh - 15.5rem));
+  }
+}
+
+/*
+ * Before script runs in the pinned layout, start at the first step. If script never arrives,
+ * the delayed animation brings everything back.
+ */
+@media (scripting: enabled) and (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+  .stage:not([data-step]) .arrive {
+    opacity: 0;
+    animation: restore 1ms linear 4s forwards;
+  }
+  .stage:not([data-step]) .pending {
+    visibility: visible;
+    opacity: 1;
+    animation: remove 1ms linear 4s forwards;
+  }
+}
+
+@keyframes restore {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes remove {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* One entrance for the hero, on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 800ms var(--ease-out-expo) both;
+  }
+  .rise[data-order="1"] {
+    animation-delay: 90ms;
+  }
+  .rise[data-order="2"] {
+    animation-delay: 200ms;
+  }
+  .lift {
+    animation: lift 1100ms var(--ease-out-expo) 260ms both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}

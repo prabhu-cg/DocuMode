@@ -16,7 +16,7 @@ export default function ContactPage() {
       </PageHero>
       <Band>
         <h2 className="sr-only">Send a message</h2>
-        <div className="max-w-prose text-body">
+        <div className="mx-auto max-w-prose text-body">
           <ContactForm />
         </div>
       </Band>

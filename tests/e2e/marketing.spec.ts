@@ -94,12 +94,72 @@ test("closes the mobile menu with Escape", async ({ page, isMobile }) => {
 
 test("shows that importing again leaves written text alone", async ({ page }) => {
   await page.goto("/");
-  const ledger = page.getByRole("figure").first();
-  await expect(ledger.getByText("To review")).toHaveCount(0);
-  await ledger.getByRole("button", { name: "Import again" }).click();
-  await expect(ledger.getByText("To review")).toBeVisible();
-  await expect(ledger.getByText("Use one primary button in a view.")).toBeVisible();
-  await expect(ledger.getByText("Kept").first()).toBeVisible();
+  const story = page.getByRole("figure").first();
+  const again = story.getByRole("button", { name: "Import again" });
+  await again.scrollIntoViewIfNeeded();
+  await again.click();
+  await expect(again).toHaveAttribute("aria-pressed", "true");
+  await expect(story.getByText("To review")).toBeVisible();
+  await expect(story.getByText("Use one primary button in a view.")).toBeVisible();
+  await expect(story.getByText("Kept").first()).toBeVisible();
+});
+
+test("advances the story as the page scrolls on large screens", async ({ page, isMobile }) => {
+  test.skip(isMobile, "pinned only on large screens");
+  await page.goto("/");
+  const story = page.getByRole("figure").first();
+  await expect(story).toHaveAttribute("data-step", "0");
+  for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 200);
+  await expect.poll(async () => Number(await story.getAttribute("data-step"))).toBeGreaterThan(1);
+});
+
+test("keeps everything visible with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const story = page.getByRole("figure").first();
+  await expect(story).not.toHaveAttribute("data-step");
+  await expect(story.getByText("Marked unavailable")).toBeVisible();
+  const hidden = await story.evaluate(
+    (el) =>
+      [...el.querySelectorAll<HTMLElement>("[data-from]:last-child")].filter(
+        (node) => getComputedStyle(node).opacity !== "1",
+      ).length,
+  );
+  expect(hidden).toBe(0);
+});
+
+test("shows the story without scripting", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.getByText("The main way to move a task forward.")).toBeVisible();
+  // No button could reach the re-import state, so it is the one shown.
+  await expect(page.getByText("To review")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Record" })).toBeHidden();
+  await context.close();
+});
+
+test("keeps the device the same size through every step", async ({ page, isMobile }) => {
+  test.skip(isMobile, "stacked rows size to what is visible");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const story = page.getByRole("figure").first();
+  const heights: number[] = [];
+  for (const name of ["Read", "Record", "Write", "Import again"]) {
+    await story.getByRole("button", { name, exact: true }).click();
+    heights.push(
+      await story.getByRole("table").evaluate((el) => el.getBoundingClientRect().height),
+    );
+  }
+  expect(new Set(heights).size).toBe(1);
+});
+
+test("opens a question", async ({ page }) => {
+  await page.goto("/");
+  const answer = page.getByText("Not yet. Workspaces, roles");
+  await expect(answer).toBeHidden();
+  await page.getByText("Can I use DocuMode today?").click();
+  await expect(answer).toBeVisible();
 });
 
 test("does not accept an invalid waitlist address", async ({ page }) => {

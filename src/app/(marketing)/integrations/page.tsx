@@ -63,11 +63,11 @@ export default function IntegrationsPage() {
         </ul>
       </Band>
 
-      <Band id="waitlist">
+      <Band id="waitlist" className="flex flex-col items-center text-center">
         <SectionHeading title="Waiting for a particular tool?">
           Join the waitlist, or tell us which tool on the contact page.
         </SectionHeading>
-        <div className="mt-8 text-body">
+        <div className="mt-8 flex w-full justify-center text-left text-body">
           <WaitlistForm source="integrations" />
         </div>
       </Band>
