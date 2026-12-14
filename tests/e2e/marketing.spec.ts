@@ -99,9 +99,31 @@ test("shows that importing again leaves written text alone", async ({ page }) =>
   await again.scrollIntoViewIfNeeded();
   await again.click();
   await expect(again).toHaveAttribute("aria-pressed", "true");
-  await expect(story.getByText("To review")).toBeVisible();
-  await expect(story.getByText("Use one primary button in a view.")).toBeVisible();
-  await expect(story.getByText("Kept").first()).toBeVisible();
+  await expect(story).toHaveAttribute("data-step", "3");
+  await expect(story.getByText("your words stay put")).toBeVisible();
+});
+
+test("puts real screenshots of the app on the laptop, and says what they are", async ({ page }) => {
+  await page.goto("/");
+  const story = page.getByRole("figure").first();
+  const images = story.getByRole("img");
+  await expect(images).toHaveCount(4);
+  // Each one has loaded (not a broken or empty image) and describes what it shows.
+  await expect
+    .poll(async () =>
+      images.evaluateAll((all) =>
+        all.every(
+          (img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0,
+        ),
+      ),
+    )
+    .toBe(true);
+  for (const alt of await images.evaluateAll((all) =>
+    all.map((i) => i.getAttribute("alt") ?? ""),
+  )) {
+    expect(alt.length).toBeGreaterThan(40);
+  }
+  await expect(story.getByText("made-up sample design system")).toBeVisible();
 });
 
 test("advances the story as the page scrolls on large screens", async ({ page, isMobile }) => {
@@ -118,45 +140,68 @@ test("keeps everything visible with reduced motion", async ({ page }) => {
   await page.goto("/");
   const story = page.getByRole("figure").first();
   await expect(story).not.toHaveAttribute("data-step");
-  await expect(story.getByText("Marked unavailable")).toBeVisible();
-  const hidden = await story.evaluate(
-    (el) =>
-      [...el.querySelectorAll<HTMLElement>("[data-from]:last-child")].filter(
-        (node) => getComputedStyle(node).opacity !== "1",
-      ).length,
+  // It rests on "Write": the first three screens are shown, with a fade rather than a wipe.
+  const opacities = await story.evaluate((el) =>
+    [...el.querySelectorAll<HTMLElement>("[data-index]")].map(
+      (node) => getComputedStyle(node).opacity,
+    ),
   );
-  expect(hidden).toBe(0);
+  expect(opacities).toEqual(["1", "1", "1", "0"]);
+  await story.getByRole("button", { name: "Import again" }).click();
+  await expect
+    .poll(async () =>
+      story.evaluate((el) =>
+        [...el.querySelectorAll<HTMLElement>("[data-index]")].map(
+          (node) => getComputedStyle(node).opacity,
+        ),
+      ),
+    )
+    .toEqual(["1", "1", "1", "1"]);
 });
 
 test("shows the story without scripting", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.getByText("The main way to move a task forward.")).toBeVisible();
-  // No button could reach the re-import state, so it is the one shown.
-  await expect(page.getByText("To review")).toBeVisible();
+  // No button could reach the re-import state, so it is the one shown, with the screen drawn in full.
+  // Playwright's text matchers skip <noscript> and ignore CSS, so read what the browser renders.
+  const rendered = await page
+    .locator("figcaption")
+    .first()
+    .evaluate((el) => (el as HTMLElement).innerText);
+  expect(rendered).toContain("your words stay put");
+  expect(rendered).not.toContain("You add what only your team knows");
   await expect(page.getByRole("button", { name: "Record" })).toBeHidden();
+  // The ring follows the chosen step; with none chosen it would sit on the wrong screen.
+  await expect(page.locator("[data-ring]")).toBeHidden();
+  await expect(page.getByAltText(/review screen after importing a changed file/)).toBeVisible();
   await context.close();
 });
 
 test("keeps the device the same size through every step", async ({ page, isMobile }) => {
-  test.skip(isMobile, "stacked rows size to what is visible");
+  test.skip(isMobile, "the phone layout is not pinned");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const story = page.getByRole("figure").first();
-  const heights: number[] = [];
+  const sizes: string[] = [];
   for (const name of ["Read", "Record", "Write", "Import again"]) {
     await story.getByRole("button", { name, exact: true }).click();
-    heights.push(
-      await story.getByRole("table").evaluate((el) => el.getBoundingClientRect().height),
+    sizes.push(
+      await story
+        .locator("[data-index]")
+        .first()
+        .evaluate((el) => {
+          const box = el.parentElement!.getBoundingClientRect();
+          return `${Math.round(box.width)}x${Math.round(box.height)}`;
+        }),
     );
   }
-  expect(new Set(heights).size).toBe(1);
+  expect(new Set(sizes).size).toBe(1);
 });
 
 test("opens a question", async ({ page }) => {
   await page.goto("/");
-  const answer = page.getByText("Not yet. Workspaces, roles");
+  const answer = page.getByText("Not yet. The app is built and works");
   await expect(answer).toBeHidden();
   await page.getByText("Can I use DocuMode today?").click();
   await expect(answer).toBeVisible();

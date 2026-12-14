@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/marketing/footer";
 import { SiteHeader } from "@/components/marketing/header";
+import { getCurrentUser } from "@/modules/auth";
 
-export default function MarketingLayout({ children }: { children: ReactNode }) {
+export default async function MarketingLayout({ children }: { children: ReactNode }) {
+  // Someone who is already signed in is offered their workspace, not a sign-in they do not need.
+  const signedIn = (await getCurrentUser()) !== null;
   return (
     <>
       <a
@@ -11,11 +14,11 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader signedIn={signedIn} />
       <main id="content" className="text-copy">
         {children}
       </main>
-      <SiteFooter />
+      <SiteFooter signedIn={signedIn} />
     </>
   );
 }

@@ -13,6 +13,7 @@ Source of truth: `supabase/migrations/`.
 | `20261208000300_disable_passwords`      | No password is ever stored                |
 | `20261208000400_doc_pages_parent_index` | Missing foreign key index                 |
 | `20261209000100_leads`                  | Waitlist and contact messages             |
+| `20261214000100_phase2_core_product`    | Import apply, block save, publish, v1.1   |
 
 ## Relationships
 
@@ -79,12 +80,13 @@ by the database itself.
 | Snapshots, jobs, components, tokens, assets, subscriptions | R      | R                 | R                 | R (writes: server) |
 | Audit events                                               | —      | —                 | R                 | R                  |
 
-Anonymous users have no table access. Public publication reading is not designed yet.
+Anonymous users have no table access. Public pages read a frozen publication through the service
+role, by exact address, returning only the stored snapshot (`getPublicSite`). Publishing and
+unpublishing need owner or admin; saving blocks, importing and generating need editor.
 
 ## Follow-ups
 
 - Cleanup of expired invitations.
-- A database function that applies an accepted import atomically.
 - Retention for `audit_events`, old snapshots and expired rate-limit rows.
 - Storage cleanup when rows are deleted: cascades do not remove files.
 - A user who is the only owner of a workspace cannot be deleted until ownership moves or the

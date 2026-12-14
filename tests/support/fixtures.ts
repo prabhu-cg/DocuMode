@@ -28,6 +28,9 @@ export function fixtureDocument(): DesignSystemDocument {
         kind: "component-set",
         pageId: "p1",
         description: unsupported,
+        size: available({ width: 120, height: 40 }),
+        previewAssetId: null,
+        links: unsupported,
         properties: available([
           {
             id: "prop1",
@@ -39,7 +42,13 @@ export function fixtureDocument(): DesignSystemDocument {
           },
         ]),
         variants: available([
-          { id: "v1", name: "sm", provenance: provenance("v1"), propertyValues: { prop1: "sm" } },
+          {
+            id: "v1",
+            name: "sm",
+            provenance: provenance("v1"),
+            propertyValues: { prop1: "sm" },
+            size: unsupported,
+          },
         ]),
       },
     ],
@@ -51,6 +60,7 @@ export function fixtureDocument(): DesignSystemDocument {
         type: "color",
         groupPath: ["colour"],
         description: unsupported,
+        codeSyntax: unsupported,
         values: [
           {
             mode: "light",
@@ -68,6 +78,7 @@ export function fixtureDocument(): DesignSystemDocument {
         type: "color",
         groupPath: [],
         description: unsupported,
+        codeSyntax: unsupported,
         values: [{ mode: "light", value: { kind: "alias", tokenId: "t1" } }],
       },
     ],

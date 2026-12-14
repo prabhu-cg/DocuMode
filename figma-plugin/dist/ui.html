@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DocuMode export</title>
+    <style>
+      body { font: 12px/1.5 Inter, system-ui, sans-serif; margin: 0; padding: 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+      h1 { font-size: 14px; margin: 0 0 4px; }
+      p { margin: 0 0 12px; color: var(--figma-color-text-secondary); }
+      fieldset { border: 1px solid var(--figma-color-border); border-radius: 6px; margin: 0 0 12px; padding: 8px 12px; max-height: 170px; overflow: auto; }
+      legend { padding: 0 4px; font-weight: 600; }
+      label { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+      button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--figma-color-border-strong); background: var(--figma-color-bg); color: var(--figma-color-text); cursor: pointer; }
+      button.primary { background: var(--figma-color-bg-brand); border-color: transparent; color: var(--figma-color-text-onbrand); }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .row { display: flex; gap: 8px; margin-bottom: 12px; }
+      .error { color: var(--figma-color-text-danger); }
+      .counts { display: flex; gap: 16px; margin: 8px 0 12px; }
+      .counts strong { display: block; font-size: 18px; }
+      details { margin-bottom: 8px; }
+      summary { cursor: pointer; font-weight: 600; }
+      ul { margin: 4px 0 0; padding-left: 18px; max-height: 120px; overflow: auto; }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Export for DocuMode</h1>
+    <p id="file">Reading the file…</p>
+
+    <section id="setup" hidden>
+      <fieldset>
+        <legend>Pages to read</legend>
+        <div id="pages"></div>
+      </fieldset>
+      <label><input type="checkbox" id="previews" checked /> Include component preview images</label>
+      <p style="margin-top:8px">
+        Nothing is sent anywhere. This plugin has no network access: it only produces a file for you to upload to DocuMode.
+      </p>
+      <div class="row">
+        <button class="primary" id="start">Read this file</button>
+        <button id="all">All pages</button>
+        <button id="none">No pages</button>
+      </div>
+    </section>
+
+    <p id="progress" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="done" hidden>
+      <div class="counts">
+        <div><strong id="c-components">0</strong>components</div>
+        <div><strong id="c-tokens">0</strong>tokens</div>
+        <div><strong id="c-previews">0</strong>previews</div>
+      </div>
+      <div class="row"><button class="primary" id="download">Download export</button><button id="again">Start again</button></div>
+      <details id="warn"><summary>Warnings (<span id="n-warn">0</span>)</summary><ul id="l-warn"></ul></details>
+      <details id="gaps"><summary>Not exported (<span id="n-gaps">0</span>)</summary><ul id="l-gaps"></ul></details>
+      <p>Upload the downloaded file in DocuMode under Import.</p>
+    </section>
+
+    <script>
+      var $ = function (id) { return document.getElementById(id); };
+      var json = null;
+      var fileName = "design-system";
+
+      function show(id, on) { $(id).hidden = !on; }
+      function fill(list, items) {
+        list.textContent = "";
+        items.forEach(function (text) { var li = document.createElement("li"); li.textContent = text; list.appendChild(li); });
+      }
+
+      onmessage = function (event) {
+        var m = event.data.pluginMessage;
+        if (!m) return;
+        if (m.type === "init") {
+          fileName = m.fileName;
+          $("file").textContent = m.fileName;
+          m.pages.forEach(function (page) {
+            var label = document.createElement("label");
+            var box = document.createElement("input");
+            box.type = "checkbox"; box.checked = true; box.value = page.id;
+            label.appendChild(box); label.appendChild(document.createTextNode(page.name));
+            $("pages").appendChild(label);
+          });
+          show("setup", true);
+        } else if (m.type === "progress") {
+          $("progress").textContent = m.message; show("progress", true);
+        } else if (m.type === "error") {
+          show("progress", false); $("error").textContent = m.message; show("error", true); show("setup", true);
+        } else if (m.type === "result") {
+          json = m.json; show("progress", false);
+          $("c-components").textContent = m.summary.components;
+          $("c-tokens").textContent = m.summary.tokens;
+          $("c-previews").textContent = m.summary.previews;
+          $("n-warn").textContent = m.summary.warnings.length;
+          $("n-gaps").textContent = m.summary.unsupported.length;
+          fill($("l-warn"), m.summary.warnings.map(function (w) { return w.message; }));
+          fill($("l-gaps"), m.summary.unsupported.map(function (g) { return g.property + ": " + g.reason; }));
+          show("done", true);
+        }
+      };
+
+      function boxes() { return Array.prototype.slice.call($("pages").querySelectorAll("input")); }
+      $("all").onclick = function () { boxes().forEach(function (b) { b.checked = true; }); };
+      $("none").onclick = function () { boxes().forEach(function (b) { b.checked = false; }); };
+      $("start").onclick = function () {
+        var ids = boxes().filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+        show("error", false);
+        if (ids.length === 0) { $("error").textContent = "Choose at least one page."; show("error", true); return; }
+        show("setup", false); $("progress").textContent = "Starting…"; show("progress", true);
+        parent.postMessage({ pluginMessage: { type: "extract", pageIds: ids, includePreviews: $("previews").checked } }, "*");
+      };
+      $("again").onclick = function () { show("done", false); show("setup", true); };
+      $("download").onclick = function () {
+        var blob = new Blob([json], { type: "application/json" });
+        var a = document.createElement("a");
+        var safe = fileName.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase() || "design-system";
+        a.href = URL.createObjectURL(blob);
+        a.download = "documode-" + safe + "-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+      };
+    </script>
+  </body>
+</html>

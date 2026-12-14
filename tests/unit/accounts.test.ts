@@ -80,7 +80,7 @@ describe("return paths", () => {
     "/\t/evil.test",
     "javascript:x",
   ])("replaces %j", (value) => {
-    expect(safeRedirectPath(value)).toBe("/workspaces");
+    expect(safeRedirectPath(value)).toBe("/app");
   });
 });
 

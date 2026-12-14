@@ -6,7 +6,9 @@ import { z } from "zod";
  * Versioning: additive optional change = minor; removal, rename or changed meaning = major,
  * with a new module and a migration from the previous major.
  */
-export const CANONICAL_SCHEMA_VERSION = "1.0.0";
+export const CANONICAL_SCHEMA_VERSION = "1.1.0";
+// 1.1.0 (additive): component and variant `size`, component `previewAssetId` and `links`,
+// token `codeSyntax`.
 
 const Key = z.string().min(1).max(200);
 const Name = z.string().min(1).max(500);
@@ -88,12 +90,20 @@ function modeValues<T extends z.ZodType>(literal: T) {
     .min(1);
 }
 
+/** How a developer refers to a token in code, as the source records it. Never inferred. */
+export const CodeSyntax = z.strictObject({
+  web: z.string().max(500).optional(),
+  android: z.string().max(500).optional(),
+  ios: z.string().max(500).optional(),
+});
+
 function tokenOf<K extends string, T extends z.ZodType>(type: K, literal: T) {
   return z.strictObject({
     ...entity,
     type: z.literal(type),
     groupPath: z.array(Name).max(20),
     description: field(Text),
+    codeSyntax: field(CodeSyntax),
     values: modeValues(literal),
   });
 }
@@ -126,10 +136,16 @@ export const ComponentProperty = z.strictObject({
   options: field(z.array(z.string())),
 });
 
+export const Size = z.strictObject({
+  width: z.number().nonnegative(),
+  height: z.number().nonnegative(),
+});
+
 export const Variant = z.strictObject({
   ...entity,
   /** property id → value */
   propertyValues: z.record(Key, z.string()),
+  size: field(Size),
 });
 
 export const Component = z.strictObject({
@@ -138,6 +154,12 @@ export const Component = z.strictObject({
   kind: z.enum(["component", "component-set"]),
   pageId: Key.nullable(),
   description: field(Text),
+  /** Of the component, or of its default variant for a component set. */
+  size: field(Size),
+  /** An asset showing the component. Never a remote URL. */
+  previewAssetId: Key.nullable(),
+  /** Documentation links the source holds for the component. */
+  links: field(z.array(z.url({ protocol: /^https$/ })).max(20)),
   properties: field(z.array(ComponentProperty)),
   variants: field(z.array(Variant)),
 });
@@ -227,6 +249,12 @@ export const DesignSystemDocument = z
       if (component.pageId !== null && !parentOf.has(component.pageId)) {
         fail(`component ${component.id} is on a missing page`);
       }
+      if (
+        component.previewAssetId !== null &&
+        !doc.assets.some((a) => a.id === component.previewAssetId)
+      ) {
+        fail(`component ${component.id} has a missing preview asset`);
+      }
       const variants = available<z.infer<typeof Variant>>(component.variants);
       if (component.kind === "component" && variants.length > 0) {
         fail(`component ${component.id} has variants but is not a component set`);
@@ -277,4 +305,6 @@ export type DesignSystemDocument = z.infer<typeof DesignSystemDocument>;
 export type Component = z.infer<typeof Component>;
 export type Token = z.infer<typeof Token>;
 export type Asset = z.infer<typeof Asset>;
+export type Variant = z.infer<typeof Variant>;
+export type ComponentProperty = z.infer<typeof ComponentProperty>;
 export type ImportWarning = z.infer<typeof ImportWarning>;

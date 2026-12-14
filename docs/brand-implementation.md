@@ -38,16 +38,18 @@ patterns were added to the website later (see below).
 ## Website
 
 Marketing adds `text-copy` 16, `text-section` 36, `text-hero` 72 and `spacing-section`. Bands
-alternate desk and paper. No logo or favicon exists; an empty data icon is declared.
+alternate desk and paper. The logo and favicon are the supplied SVG.
 
 The home page was recomposed on 8 December 2026, following the product owner's other site, Ordo.
 These are exceptions for the public website only:
 
 - Centred hero with the second headline line in ochre; page heroes and closing bands centred.
-- A laptop drawing (`device-bezel`, `device-deck`, `shadow-device`) is the one resting object with a
-  shadow, straddling a hard desk and paper split.
-- One hero entrance on load and one pinned scroll story (Read, Record, Write, Import again). Phones,
-  short windows, reduced motion and no JavaScript get an unpinned, finished state.
+- A MacBook-shaped laptop (`device-bezel`, `device-deck`, `shadow-device`) is the one resting object
+  with a shadow, straddling a hard desk and paper split. Its screen shows real screenshots of the app
+  (made-up sample data, labelled; provenance in `marketing-screenshots.md`).
+- One hero entrance on load (the lid opens and the screen wakes) and one pinned scroll story (Read,
+  Record, Write, Import again) that draws the next screenshot across the last. Phones, short
+  windows, reduced motion and no JavaScript get an unpinned, finished state.
 - Alternating feature rows with small made-up previews, and a questions accordion.
 
 ## Application collections
@@ -59,8 +61,11 @@ on hover or focus, and always on touch screens. The header has an initial-avatar
 
 ## Logo
 
-DocuMode has no approved logo. `components/brand/wordmark.tsx` typesets the name. Do not
-substitute an icon. No favicon is included for the same reason.
+The logo is `public/brand/documode-logo.svg`, supplied by the product owner on 14 December 2026
+(a yellow pill with a white circle holding a document-and-pencil mark); the owner replaced the
+file twice more the same day, and the current file is the last one supplied. `components/brand/wordmark.tsx`
+shows it beside the typeset name. The same file is the favicon (`src/app/icon.svg`). Do not redraw or
+recolour it. The name itself is still a working name.
 
 ## Tokens
 
@@ -87,8 +92,10 @@ Tailwind's default colour and shadow palettes are removed, so off-system values 
 
 ## Themes
 
-Both are defined (`.light`, `.dark`). There is no user toggle yet; the app renders light. The
-reference's decision (light or dark, no system option, default light) is proposed for Phase 1.
+Both are defined (`.light`, `.dark`). The app has a toggle in its top bar. The choice is kept in a
+`documode-theme` cookie (not local storage), so the server puts the class on `<html>` in the first
+response: no flash, and no inline script for the CSP to allow. The default is light, with no system
+option. The marketing site follows the same saved choice.
 
 ## Components
 

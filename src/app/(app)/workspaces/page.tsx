@@ -15,7 +15,7 @@ export default async function WorkspacesPage() {
   const workspaces = await listWorkspaceCards(supabase, user.id);
 
   return (
-    <main className="mx-auto max-w-5xl px-gutter py-12 lg:px-gutter-lg">
+    <div>
       <CardCollection
         title="Workspaces"
         count={{ total: workspaces.length, noun: "workspace" }}
@@ -39,7 +39,7 @@ export default async function WorkspacesPage() {
         {workspaces.map((workspace) => (
           <li key={workspace.id}>
             <EntityCard
-              href={`/w/${workspace.slug}`}
+              href={`/app/switch/${workspace.slug}`}
               name={workspace.name}
               detail={`${workspace.designSystems} design system${workspace.designSystems === 1 ? "" : "s"}`}
               editedAt={workspace.editedAt}
@@ -63,6 +63,6 @@ export default async function WorkspacesPage() {
           </li>
         ))}
       </CardCollection>
-    </main>
+    </div>
   );
 }

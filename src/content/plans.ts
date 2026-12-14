@@ -3,6 +3,8 @@
  * The pricing page renders only from this file; billing will read the same ids later.
  * `null` limits mean "not decided yet": never show an invented number.
  */
+import { PLAN_ENTITLEMENTS } from "@/modules/billing";
+
 export interface Plan {
   id: "free" | "pro" | "studio";
   name: string;
@@ -29,7 +31,11 @@ export const PLANS: readonly Plan[] = [
       "Basic exports",
       "DocuMode branding",
     ],
-    limits: { designSystems: 1, components: null },
+    // Read from the one place the server enforces them, so the page cannot drift from reality.
+    limits: {
+      designSystems: PLAN_ENTITLEMENTS.free.maxDesignSystems,
+      components: PLAN_ENTITLEMENTS.free.maxComponents,
+    },
   },
   {
     id: "pro",

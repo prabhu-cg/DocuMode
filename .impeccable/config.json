@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "figma-plugin/src/ui.html"
+        ],
+        "createdAt": "2026-12-14T08:42:40.695Z",
+        "reason": "Assistant decision, not user-confirmed: the Figma plugin panel renders inside Figma, whose own UI uses Inter; matching the host is intended, and it is not part of the DocuMode app brand."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "figma-plugin/src/ui.html"
+        ],
+        "createdAt": "2026-12-14T08:42:40.712Z",
+        "reason": "Assistant decision, not user-confirmed: the Figma plugin panel renders inside Figma, whose own UI uses Inter; matching the host is intended, and it is not part of the DocuMode app brand."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "tests/support/figma-package.ts"
+        ],
+        "createdAt": "2026-12-14T08:42:40.727Z",
+        "reason": "Assistant decision, not user-confirmed: 'Inter' is sample font-family data in a test fixture, not a design choice."
+      }
+    ]
+  }
+}

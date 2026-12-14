@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { runAction } from "@/lib/action";
+import { rememberWorkspace } from "@/lib/active-workspace";
 import type { ActionState } from "@/lib/action-state";
 import { requireUser, requireWorkspace } from "@/modules/auth";
 import { createWorkspace, deleteWorkspace, renameWorkspace } from "@/modules/workspaces";
@@ -14,7 +15,8 @@ export async function createWorkspaceAction(
   return runAction(async () => {
     const { supabase } = await requireUser();
     const slug = await createWorkspace(supabase, formData.get("name"));
-    redirect(`/w/${slug}`);
+    await rememberWorkspace(slug);
+    redirect("/app/design-systems/new");
   });
 }
 

@@ -1,0 +1,62 @@
+{
+  "width": 1100,
+  "height": 688,
+  "steps": [
+    {
+      "id": "read",
+      "label": "Read",
+      "file": "/marketing/screen-read.png",
+      "alt": "DocuMode's import review screen: counts of what was found, what will change, and an Awaiting review status: nothing has been applied yet.",
+      "focus": {
+        "x": 0.28545454545454546,
+        "y": 0.43591024709302323,
+        "w": 0.6909090909090909,
+        "h": 0.0465343386627907,
+        "label": "Nothing changes until you confirm",
+        "chip": "above-right"
+      }
+    },
+    {
+      "id": "record",
+      "label": "Record",
+      "file": "/marketing/screen-record.png",
+      "alt": "The Components screen with the Button component open: its preview, properties, and a plain note that the Figma file gave it no description.",
+      "focus": {
+        "x": 0.3009090909090909,
+        "y": 0.3097292877906977,
+        "w": 0.43454545454545457,
+        "h": 0.0465343386627907,
+        "label": "What is missing stays missing",
+        "chip": "below"
+      }
+    },
+    {
+      "id": "write",
+      "label": "Write",
+      "file": "/marketing/screen-write.png",
+      "alt": "The documentation editor on the Button page. The first block is a paragraph the person wrote; the blocks below are marked as extracted from the file or as suggestions.",
+      "focus": {
+        "x": 0.54,
+        "y": 0.3574672965116279,
+        "w": 0.43636363636363634,
+        "h": 0.32424146075581395,
+        "label": "Your words, marked as yours",
+        "chip": "inside-bottom"
+      }
+    },
+    {
+      "id": "again",
+      "label": "Import again",
+      "file": "/marketing/screen-again.png",
+      "alt": "The review screen after importing a changed file: one component added, changes listed, and a note that written documentation is never changed.",
+      "focus": {
+        "x": 0.28545454545454546,
+        "y": 0.1786655159883721,
+        "w": 0.6909090909090909,
+        "h": 0.3561954941860465,
+        "label": "Your writing is never changed",
+        "chip": "inside-bottom"
+      }
+    }
+  ]
+}

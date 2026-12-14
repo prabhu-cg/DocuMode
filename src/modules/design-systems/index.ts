@@ -3,6 +3,15 @@ import { z } from "zod";
 import { assertAffected, dbError, type Db } from "@/lib/db";
 import { parseInput } from "@/lib/errors";
 import { slugify, withSuffix } from "@/lib/slug";
+import {
+  assertCanCreateDesignSystem,
+  assertCanUseTemplate,
+  getEntitlements,
+  TEMPLATE_IDS,
+} from "@/modules/billing";
+
+export * from "./dashboard";
+export * from "./data";
 
 /** Design-system management: the container that sources, data and documentation belong to. */
 const DesignSystemInput = z.object({
@@ -17,37 +26,38 @@ const DesignSystemInput = z.object({
 export async function listDesignSystems(db: Db, workspaceId: string) {
   const { data, error } = await db
     .from("design_systems")
-    .select("id, name, slug, description, updated_at")
+    .select("id, name, slug, description, template, updated_at")
     .eq("workspace_id", workspaceId)
     .order("name");
   if (error) throw dbError(error);
   return data;
 }
 
-export async function getDesignSystem(db: Db, workspaceId: string, slug: string) {
-  const { data, error } = await db
-    .from("design_systems")
-    .select("id, name, slug, description")
-    .eq("workspace_id", workspaceId)
-    .eq("slug", slug)
-    .maybeSingle();
-  if (error) throw dbError(error);
-  return data;
-}
-
-/** Returns the new slug, which stays stable across later renames. */
+/**
+ * Returns the new id. The plan's design-system allowance is checked here, on the server, whatever
+ * the interface showed. (Two simultaneous requests could both pass; the Free plan accepts that.)
+ */
 export async function createDesignSystem(
   db: Db,
   owner: { workspaceId: string; userId: string },
   input: { name: unknown; description: unknown },
 ): Promise<string> {
   const values = parseInput(DesignSystemInput, input);
+  const existing = await db
+    .from("design_systems")
+    .select("id", { count: "exact", head: true })
+    .eq("workspace_id", owner.workspaceId);
+  if (existing.error) throw dbError(existing.error);
+  assertCanCreateDesignSystem(await getEntitlements(db, owner.workspaceId), existing.count ?? 0);
+
   let slug = slugify(values.name, "design-system");
   for (let attempt = 0; attempt < 3; attempt++) {
-    const { error } = await db
+    const { data, error } = await db
       .from("design_systems")
-      .insert({ ...values, slug, workspace_id: owner.workspaceId, created_by: owner.userId });
-    if (!error) return slug;
+      .insert({ ...values, slug, workspace_id: owner.workspaceId, created_by: owner.userId })
+      .select("id")
+      .single();
+    if (!error) return data.id;
     if (error.code !== "23505") throw dbError(error);
     slug = withSuffix(slugify(values.name, "design-system"));
   }
@@ -56,44 +66,50 @@ export async function createDesignSystem(
 
 export async function updateDesignSystem(
   db: Db,
-  workspaceId: string,
-  slug: string,
+  id: string,
   input: { name: unknown; description: unknown },
 ): Promise<void> {
   const { data, error } = await db
     .from("design_systems")
     .update(parseInput(DesignSystemInput, input))
-    .eq("workspace_id", workspaceId)
-    .eq("slug", slug)
+    .eq("id", id)
     .select("id");
   if (error) throw dbError(error);
   assertAffected(data);
 }
 
-export async function deleteDesignSystem(db: Db, workspaceId: string, slug: string): Promise<void> {
-  const { data, error } = await db
-    .from("design_systems")
-    .delete()
-    .eq("workspace_id", workspaceId)
-    .eq("slug", slug)
-    .select("id");
-  if (error) throw dbError(error);
-  assertAffected(data);
-}
-
-export async function renameDesignSystem(
-  db: Db,
-  workspaceId: string,
-  slug: string,
-  input: unknown,
-): Promise<void> {
+export async function renameDesignSystem(db: Db, id: string, input: unknown): Promise<void> {
   const { name } = parseInput(DesignSystemInput.pick({ name: true }), { name: input });
   const { data, error } = await db
     .from("design_systems")
     .update({ name })
-    .eq("workspace_id", workspaceId)
-    .eq("slug", slug)
+    .eq("id", id)
     .select("id");
+  if (error) throw dbError(error);
+  assertAffected(data);
+}
+
+export async function setTemplate(
+  db: Db,
+  workspaceId: string,
+  id: string,
+  template: unknown,
+): Promise<void> {
+  const { template: chosen } = parseInput(z.object({ template: z.enum(TEMPLATE_IDS) }), {
+    template,
+  });
+  assertCanUseTemplate(await getEntitlements(db, workspaceId), chosen);
+  const { data, error } = await db
+    .from("design_systems")
+    .update({ template: chosen })
+    .eq("id", id)
+    .select("id");
+  if (error) throw dbError(error);
+  assertAffected(data);
+}
+
+export async function deleteDesignSystem(db: Db, id: string): Promise<void> {
+  const { data, error } = await db.from("design_systems").delete().eq("id", id).select("id");
   if (error) throw dbError(error);
   assertAffected(data);
 }

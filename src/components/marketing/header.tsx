@@ -13,7 +13,7 @@ const link = "focus-ring rounded-pill px-3 py-2 text-body";
 const linkState = (current: boolean) =>
   current ? "bg-accent font-semibold text-accent-foreground" : "text-foreground hover:bg-muted";
 
-export function SiteHeader() {
+export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
   const pathname = usePathname();
   // Remembering where the menu was opened closes it on navigation without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -54,12 +54,20 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1">{items}</ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/sign-in" className={cn(link, linkState(false), "hidden sm:block")}>
-            Sign in
-          </Link>
-          <Button asChild variant="outline" size="sm">
-            <Link href="/#waitlist">Get started</Link>
-          </Button>
+          {signedIn ? (
+            <Button asChild variant="outline" size="sm">
+              <Link href="/app">Open workspace</Link>
+            </Button>
+          ) : (
+            <>
+              <Link href="/sign-in" className={cn(link, linkState(false), "hidden sm:block")}>
+                Sign in
+              </Link>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/#waitlist">Get started</Link>
+              </Button>
+            </>
+          )}
           <Button
             ref={toggle}
             variant="ghost"
@@ -81,11 +89,13 @@ export function SiteHeader() {
       >
         <ul className={cn(CONTAINER, "flex flex-col gap-1 py-3")}>
           {items}
-          <li className="sm:hidden">
-            <Link href="/sign-in" className={cn(link, linkState(false), "block")}>
-              Sign in
-            </Link>
-          </li>
+          {!signedIn && (
+            <li className="sm:hidden">
+              <Link href="/sign-in" className={cn(link, linkState(false), "block")}>
+                Sign in
+              </Link>
+            </li>
+          )}
         </ul>
       </nav>
     </header>

@@ -1,0 +1,14 @@
+{
+  "name": "DocuMode Export",
+  "id": "documode-export-development",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "permissions": [],
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "The plugin only reads the open file and produces a JSON file for you to download. It makes no network requests."
+  }
+}

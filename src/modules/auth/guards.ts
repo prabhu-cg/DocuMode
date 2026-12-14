@@ -65,3 +65,46 @@ export async function requireWorkspace(slug: string, required: WorkspaceRole) {
   }
   return { user, supabase, workspace: workspace.data, role };
 }
+
+const DESIGN_SYSTEM_COLUMNS = "id, name, slug, description, template, workspace_id, updated_at";
+
+/**
+ * Resolves a design system by id and checks the caller's role in its workspace. The id comes from
+ * a URL or a bound argument, so it is untrusted: Row Level Security only returns systems the
+ * caller can see, and a non-member gets "not found" so ids cannot be probed.
+ */
+export const requireDesignSystem = cache(async (id: string, required: WorkspaceRole) => {
+  const { user, supabase } = await requireUser();
+  const notFound = new AppError("not_found", "Design system not found");
+  if (!z.uuid().safeParse(id).success) throw notFound;
+
+  const system = await supabase
+    .from("design_systems")
+    .select(DESIGN_SYSTEM_COLUMNS)
+    .eq("id", id)
+    .maybeSingle();
+  if (system.error) throw new AppError("internal", "Could not check access");
+  if (!system.data) throw notFound;
+
+  const [workspace, membership] = await Promise.all([
+    supabase
+      .from("workspaces")
+      .select("id, name, slug")
+      .eq("id", system.data.workspace_id)
+      .maybeSingle(),
+    supabase
+      .from("workspace_members")
+      .select("role")
+      .eq("workspace_id", system.data.workspace_id)
+      .eq("user_id", user.id)
+      .maybeSingle(),
+  ]);
+  if (workspace.error || membership.error) throw new AppError("internal", "Could not check access");
+  if (!workspace.data || !membership.data) throw notFound;
+
+  const role = WorkspaceRole.parse(membership.data.role);
+  if (!hasAtLeast(role, required)) {
+    throw new AppError("forbidden", "You do not have permission to do this");
+  }
+  return { user, supabase, designSystem: system.data, workspace: workspace.data, role };
+});

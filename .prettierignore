@@ -9,3 +9,5 @@ supabase/config.jsonc
 supabase/.temp
 .impeccable
 src/lib/supabase/database.types.ts
+figma-plugin/dist
+public/figma-plugin
