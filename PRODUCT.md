@@ -43,7 +43,7 @@ No claims about AI capability, accessibility compliance or availability of plann
 
 ## Brand Commitments
 
-- Working name DocuMode. No approved logo: typeset the name; do not invent a mark.
+- Working name DocuMode. The logo is the SVG the product owner supplied (`public/brand/documode-logo.svg`, also the favicon): use it as it is, and do not invent or redraw a mark.
 - Tagline: "Your design system, clearly documented."
 - The visual system in `docs/brand-implementation.md` is approved and binding, including
   Newsreader headlines.

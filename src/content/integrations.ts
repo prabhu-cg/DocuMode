@@ -3,7 +3,7 @@ export const INTEGRATIONS = [
     name: "Figma",
     stage: "First",
     detail:
-      "The first integration we are building: paste a file link. What can be read depends on your Figma plan, seat and permissions.",
+      "The first integration: a Figma plugin reads the file you have open and produces a file you upload. It has no network access, and it reports what the Plugin API could not provide.",
   },
   {
     name: "Generic JSON and design-token standards",

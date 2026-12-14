@@ -1,126 +1,138 @@
 /*
- * The scroll story. States are chosen by `data-step` on the stage. From `md` up, every state of a
- * cell reserves its space, so the device never changes size; stacked rows on phones do not.
+ * The scroll story: a laptop whose screen is the real app. Four captures are stacked; capture N is
+ * shown from step N on, so moving forward draws the next one over the last like a curtain, and
+ * moving back draws it away. `data-step` on the stage picks the state.
  *
- * Without a step (phones, reduced motion): the finished "Write" state. Without scripting: the
- * state after importing again, since no button could reach it.
+ * Without a step (phones, short windows, reduced motion): the finished "Write" state. Without
+ * scripting: the state after importing again, since no button could reach it.
  */
 
-.stack {
-  display: grid;
-  position: relative;
-}
-.stack > * {
-  grid-area: 1 / 1;
+.track {
+  /* The page, not the story, decides how tall this is: see the pinned query below. */
 }
 
-.pending,
-.after {
-  visibility: hidden;
-  opacity: 0;
-}
+/* ── The screen: which captures are drawn ──────────────────────────────────────── */
 
-.stage[data-step="0"] .arrive[data-from="1"],
-.stage[data-step="0"] .arrive[data-from="2"],
-.stage[data-step="1"] .arrive[data-from="2"] {
-  visibility: hidden;
-  opacity: 0;
-  translate: -0.75rem 0;
-  clip-path: inset(0 100% 0 0);
+.shot {
+  --shown: 0;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((1 - var(--shown)) * 100%) 0 0);
 }
-
-.stage[data-step="0"] .pending[data-from="1"],
-.stage[data-step="0"] .pending[data-from="2"],
-.stage[data-step="1"] .pending[data-from="2"],
-.stage[data-step="3"] .after {
-  visibility: visible;
-  opacity: 1;
-}
-
-.stage[data-step="3"] .changing {
-  background: var(--warning-soft);
-}
-
-@media (max-width: 47.99rem) {
-  /* Hidden states take no room in the stacked layout. */
-  .pending,
-  .after {
-    position: absolute;
-  }
-  .stage[data-step="0"] .pending[data-from="1"],
-  .stage[data-step="0"] .pending[data-from="2"],
-  .stage[data-step="1"] .pending[data-from="2"],
-  .stage[data-step="3"] .after {
-    position: static;
-  }
-  /* The rows collapse at once here, so do not fade text over what moves up. */
-  .stage:not([data-step="3"]) .after {
-    transition: none;
-  }
+.shot[data-index="0"],
+.stage:not([data-step]) .shot:is([data-index="1"], [data-index="2"]),
+.stage[data-step="1"] .shot[data-index="1"],
+.stage[data-step="2"] .shot:is([data-index="1"], [data-index="2"]),
+.stage[data-step="3"] .shot {
+  --shown: 1;
 }
 
 @media (scripting: none) {
+  .shot {
+    --shown: 1;
+  }
+  /* The ring follows the chosen step, and with no script there is none: it would sit on the wrong screen. */
+  .focus {
+    display: none;
+  }
   /* Controls that need script, and the caption that follows them, are removed. */
   .scripted {
     display: none !important;
   }
-  .after {
-    position: static;
-    visibility: visible;
-    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shot {
+    transition: clip-path 750ms var(--ease-out-expo);
   }
-  .changing {
-    background: var(--warning-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* A fade instead of a wipe: the state still changes, with nothing travelling across the screen. */
+  .shot {
+    clip-path: none;
+    opacity: var(--shown);
+    transition: opacity 250ms linear;
+    /* The site collapses every duration under this preference (globals.css). A short opacity change
+       is the one thing this story keeps, because it is how the new screen is told apart from the old. */
+    transition-duration: 250ms !important;
   }
 }
 
-/*
- * A transition is taken from the state being entered. Arrivals are staggered by row; departures
- * are quick and together, and `visibility` holds until the fade has been seen.
- */
+/* ── The highlight: where the caption is pointing ──────────────────────────────── */
+
+.focus {
+  position: absolute;
+  left: var(--fx);
+  top: var(--fy);
+  width: var(--fw);
+  height: var(--fh);
+  z-index: 5;
+  pointer-events: none;
+  border: 2px solid var(--primary-text);
+  border-radius: var(--radius-input);
+  --ring-delay: 420ms; /* about when the curtain is over the old capture */
+}
+.focus.intro {
+  --ring-delay: 1750ms; /* the first one waits for the lid to open and the screen to wake */
+}
 @media (prefers-reduced-motion: no-preference) {
-  .arrive {
-    /* Starts as this row's placeholder finishes leaving, so the two never overlap. */
-    --start: calc(var(--row-delay) + 80ms);
-    clip-path: inset(0 0 0 0);
-    transition:
-      opacity 450ms var(--ease-out-expo) var(--start),
-      translate 450ms var(--ease-out-expo) var(--start),
-      clip-path 600ms var(--ease-out-expo) var(--start),
-      visibility 0s linear var(--start);
+  .focus {
+    animation: ring-in 520ms var(--ease-out-expo) var(--ring-delay) both;
   }
-  .stage[data-step="0"] .arrive[data-from="1"],
-  .stage[data-step="0"] .arrive[data-from="2"],
-  .stage[data-step="1"] .arrive[data-from="2"] {
-    transition:
-      opacity 180ms linear,
-      translate 180ms linear,
-      clip-path 180ms linear,
-      visibility 0s linear 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus {
+    animation: ring-fade 250ms linear both;
+    animation-duration: 250ms !important;
   }
-  /* The placeholder leaves just as its row's value starts to arrive. */
-  .pending {
-    transition:
-      opacity 80ms linear var(--row-delay),
-      visibility 0s linear calc(var(--row-delay) + 80ms);
+}
+
+@keyframes ring-in {
+  from {
+    opacity: 0;
+    scale: 1.035;
   }
-  /* And returns only after the value has gone. */
-  .stage[data-step="0"] .pending[data-from="1"],
-  .stage[data-step="0"] .pending[data-from="2"],
-  .stage[data-step="1"] .pending[data-from="2"] {
-    transition:
-      opacity 150ms linear 180ms,
-      visibility 0s linear 180ms;
+  to {
+    opacity: 1;
+    scale: 1;
   }
-  .after {
-    transition:
-      opacity 200ms linear,
-      visibility 0s linear 200ms;
+}
+@keyframes ring-fade {
+  from {
+    opacity: 0;
   }
-  .stage[data-step="3"] .after {
-    transition:
-      opacity 250ms var(--ease-out-expo),
-      visibility 0s;
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── The step control: one pill that glides to the chosen step ─────────────────── */
+
+.indicator {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc((100% - 0.5rem) / 4);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  translate: calc(var(--i) * 100%) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .indicator {
+    transition: translate 450ms var(--ease-out-expo);
+  }
+}
+
+/* ── Pinning, from large screens ───────────────────────────────────────────────── */
+
+.device {
+  /* The laptop is as wide as the window's height allows, up to 52rem, so it never outgrows a short screen. */
+  max-width: 100%;
+}
+@media (min-width: 64rem) {
+  .device {
+    max-width: min(52rem, calc((100svh - 17rem) * 1.6 + 1.25rem));
   }
 }
 
@@ -131,39 +143,12 @@
   /* Sticks centred in the viewport, but sits directly under the hero before that. */
   .pin {
     position: sticky;
-    top: max(4.5rem, calc(50vh - 15.5rem));
+    top: max(4.5rem, calc(50vh - 20rem));
   }
 }
 
-/*
- * Before script runs in the pinned layout, start at the first step. If script never arrives,
- * the delayed animation brings everything back.
- */
-@media (scripting: enabled) and (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
-  .stage:not([data-step]) .arrive {
-    opacity: 0;
-    animation: restore 1ms linear 4s forwards;
-  }
-  .stage:not([data-step]) .pending {
-    visibility: visible;
-    opacity: 1;
-    animation: remove 1ms linear 4s forwards;
-  }
-}
+/* ── The opening: the one authored moment ──────────────────────────────────────── */
 
-@keyframes restore {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes remove {
-  to {
-    visibility: hidden;
-    opacity: 0;
-  }
-}
-
-/* One entrance for the hero, on load. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 800ms var(--ease-out-expo) both;
@@ -174,11 +159,85 @@
   .rise[data-order="2"] {
     animation-delay: 200ms;
   }
-  .lift {
-    animation: lift 1100ms var(--ease-out-expo) 260ms both;
+
+  /*
+   * The step control and caption are drawn for "Write" by the server and move to "Read" once the page
+   * is running. They arrive after that has happened, so the pill never visibly slides across on load.
+   */
+  .late {
+    animation: late-in 500ms var(--ease-out-expo) 900ms both;
+  }
+
+  /* Phones and tablets have no hinge to open: the screenshot just arrives. */
+  .lid {
+    animation: arrive 900ms var(--ease-out-expo) 260ms both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lid {
+    animation: ring-fade 300ms linear both;
+    animation-duration: 300ms !important;
   }
 }
 
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  /* Seen from the front, a closed lid lies toward you; opening raises it about its bottom edge. */
+  .device {
+    perspective: 3600px;
+    perspective-origin: 50% 100%;
+  }
+  .lid {
+    transform-origin: 50% 100%;
+    /* Not the page's usual ease-out-expo: that is over in 200ms. A lid has weight, so it starts, swings, settles. */
+    animation: lid-open 1100ms cubic-bezier(0.4, 0, 0.15, 1) 200ms both;
+  }
+  /* The screen wakes once the lid is nearly up: dark, then sharp. Bounded to the screen. */
+  .screen {
+    animation: wake 700ms var(--ease-out-expo) 850ms both;
+  }
+}
+
+@keyframes lid-open {
+  from {
+    opacity: 0;
+    transform: rotateX(-68deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg);
+  }
+}
+@keyframes late-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wake {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
@@ -189,18 +248,5 @@
     opacity: 1;
     translate: 0 0;
     clip-path: inset(-20% 0 -20% 0);
-  }
-}
-
-@keyframes lift {
-  from {
-    opacity: 0;
-    translate: 0 3rem;
-    scale: 0.97;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
   }
 }

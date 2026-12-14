@@ -1,62 +1,28 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ActionForm, SubmitButton } from "@/components/action-form";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { getDesignSystem } from "@/modules/design-systems";
-import { hasAtLeast } from "@/modules/workspaces";
-import { deleteDesignSystemAction, updateDesignSystemAction } from "../../actions";
-import { DesignSystemFields } from "../../design-system-fields";
-import { loadWorkspace } from "../../load";
+import { notFound, redirect } from "next/navigation";
+import { requirePageUser, requireWorkspace } from "@/modules/auth";
+import { AppError } from "@/lib/errors";
 
-export const metadata: Metadata = { title: "Design system" };
-
-export default async function DesignSystemPage({
+/** Old address, keyed by slug. Design systems are addressed by id now. */
+export default async function LegacyDesignSystem({
   params,
 }: PageProps<"/w/[slug]/design-systems/[system]">) {
-  const { slug, system: systemSlug } = await params;
-  const { supabase, workspace, role } = await loadWorkspace(
-    slug,
-    `/design-systems/${encodeURIComponent(systemSlug)}`,
+  const { slug, system } = await params;
+  await requirePageUser(
+    `/w/${encodeURIComponent(slug)}/design-systems/${encodeURIComponent(system)}`,
   );
-  const system = await getDesignSystem(supabase, workspace.id, systemSlug);
-  if (!system) notFound();
-
-  return (
-    <div className="max-w-prose">
-      <Button asChild variant="link" size="xs" className="mb-3 px-0">
-        <Link href={`/w/${workspace.slug}`}>All design systems</Link>
-      </Button>
-      <PageHeader title={system.name} description={system.description} />
-      <p className="mb-8 text-muted-foreground">
-        Nothing has been imported. Importing from a Figma link is not available yet.
-      </p>
-      {hasAtLeast(role, "editor") && (
-        <Card className="mb-6">
-          <h2 className="font-sans text-title">Details</h2>
-          <ActionForm
-            action={updateDesignSystemAction.bind(null, workspace.slug, system.slug)}
-            className="flex flex-col items-start gap-3 *:w-full"
-          >
-            <DesignSystemFields name={system.name} description={system.description} />
-            <div>
-              <SubmitButton variant="outline">Save changes</SubmitButton>
-            </div>
-          </ActionForm>
-        </Card>
-      )}
-      {hasAtLeast(role, "admin") && (
-        <ConfirmDialog
-          trigger="Delete design system"
-          title={`Delete ${system.name}?`}
-          description="Its sources, imported data and documentation are deleted too. This cannot be undone."
-          confirmLabel="Delete"
-          action={deleteDesignSystemAction.bind(null, workspace.slug, system.slug)}
-        />
-      )}
-    </div>
-  );
+  let id: string | undefined;
+  try {
+    const { supabase, workspace } = await requireWorkspace(slug, "viewer");
+    const found = await supabase
+      .from("design_systems")
+      .select("id")
+      .eq("workspace_id", workspace.id)
+      .eq("slug", system)
+      .maybeSingle();
+    id = found.data?.id;
+  } catch (error) {
+    if (!(error instanceof AppError) || error.code !== "not_found") throw error;
+  }
+  if (!id) notFound();
+  redirect(`/app/design-systems/${id}`);
 }

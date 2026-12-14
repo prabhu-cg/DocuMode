@@ -46,7 +46,7 @@ export default async function InvitePage({ params }: PageProps<"/invite/[token]"
         </form>
       ) : (
         <Button asChild variant="outline">
-          <Link href="/workspaces">Go to your workspaces</Link>
+          <Link href="/app">Go to your workspace</Link>
         </Button>
       )}
     </CenteredCard>

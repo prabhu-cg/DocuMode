@@ -22,8 +22,9 @@ export const FEATURE_GROUPS: readonly {
     summary: "Bring in what your design tool already knows.",
     features: [
       {
-        title: "Import from a Figma link",
-        detail: "Paste a link to a file you can access. DocuMode reads it through Figma's API.",
+        title: "Import with the Figma plugin",
+        detail:
+          "Run the DocuMode plugin in Figma, then upload the file it writes. Nothing leaves Figma until you upload it.",
         status: "planned",
       },
       {
@@ -157,7 +158,8 @@ export const FEATURE_GROUPS: readonly {
 export const CAPABILITIES: readonly Feature[] = [
   {
     title: "Smart design-system import",
-    detail: "Paste a Figma link and bring in components, variants, properties and tokens.",
+    detail:
+      "Export with the Figma plugin and bring in components, variants, properties and tokens.",
     status: "planned",
   },
   {

@@ -4,7 +4,7 @@ import { FOOTER_LINKS, SITE } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { CONTAINER } from "./section";
 
-export function SiteFooter() {
+export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <footer className="border-t bg-surface">
       <div className={cn(CONTAINER, "flex flex-col gap-8 py-12 md:flex-row md:justify-between")}>
@@ -14,7 +14,11 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer">
           <ul className="grid grid-cols-2 gap-x-10 gap-y-1 sm:grid-cols-3">
-            {FOOTER_LINKS.map((item) => (
+            {FOOTER_LINKS.map((link) =>
+              signedIn && link.href === "/sign-in"
+                ? { href: "/app", label: "Open workspace" }
+                : link,
+            ).map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

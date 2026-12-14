@@ -35,18 +35,19 @@ docs/
 | `auth`           | Authentication and authorisation    | Email-link sign-in, page and action guards |
 | `workspaces`     | Users, workspaces, roles            | Workspaces, members, invitations           |
 | `design-systems` | Design-system management            | Create, rename, delete                     |
-| `integrations`   | Source adapters                     | `SourceAdapter`, registry (no adapters)    |
-| `imports`        | Import processing and change review | Job state machine, change type             |
+| `integrations`   | Source adapters                     | `SourceAdapter`, registry, Figma plugin    |
+| `imports`        | Import processing and change review | Stage, review, confirm, discard            |
 | `canonical`      | Canonical design-system model       | Zod schema v1.0.0                          |
-| `generation`     | Documentation generation            | Contract                                   |
-| `editing`        | Documentation editing               | Block schema, regeneration rule            |
-| `publishing`     | Preview and publishing              | Types                                      |
-| `export`         | Export services                     | Contract                                   |
-| `billing`        | Billing and entitlements            | Contract                                   |
+| `generation`     | Documentation generation            | Pure planner, regeneration service         |
+| `editing`        | Documentation editing               | Block schema, page and block services      |
+| `publishing`     | Preview and publishing              | Snapshot, publish, public reads            |
+| `export`         | Export services                     | Markdown and JSON from a snapshot          |
+| `billing`        | Billing and entitlements            | Free plan limits, assert helpers           |
 | `audit`          | Audit history                       | `recordAuditEvent`                         |
 | `leads`          | Website submissions                 | Waitlist and contact                       |
+| `example`        | The read-only sample design system  | Typed sample export, data and docs         |
 
-"Contract" means types only: there is no behaviour behind it yet.
+Nothing is billed yet; `billing` only decides what a plan includes.
 
 **Boundary rules.** Import another module only through `@/modules/<name>` (lint-enforced).
 Source-specific code lives only inside an adapter. `lib/` does not depend on routes or on
@@ -69,14 +70,16 @@ Services receive the caller's client, so Row Level Security applies to everythin
 service role is used only for rate limiting and audit writes. Layouts draw chrome; every page and
 action checks access itself.
 
-## Data flow for imports (design; not yet built)
+## Data flow for imports (built in Phase 2)
 
 ```
-adapter.capture ─► raw bytes ─► Storage (immutable import_snapshot)
-adapter.normalise ─► canonical document (validated) ─► Storage
-compare with current rows ─► changes ─► user accepts or rejects
-apply accepted ─► components / tokens / assets
+upload ─► private Storage (signed URL) ─► server reads and validates it
+adapter.normalise ─► canonical document (validated)
+raw bytes ─► Storage (immutable import_snapshot); a "queued" job holds the review summary
+compare with current rows (content hashes) ─► the person confirms or discards
+apply_import (one transaction) ─► components / tokens / assets / relationships
 generate ─► doc_pages / doc_blocks (edited blocks are never replaced)
+publish ─► frozen snapshot in `publications.content` ─► public routes read only that
 ```
 
 Three layers are kept apart: **what the source said** (snapshots), **what we currently hold**
@@ -90,7 +93,8 @@ Three layers are kept apart: **what the source said** (snapshots), **what we cur
 - Unknown token kinds are kept as `unsupported` rather than coerced.
 - Unknown keys are rejected, so source-specific data cannot leak in.
 - Cross-references are validated: unique ids, no dangling references, no page or alias cycles.
-- Pages and relationships live in the canonical document; they have no tables yet.
+- Relationships are stored in `source_relationships`. Pages live in the canonical document and the
+  snapshot; a component keeps its page name in `page_path`.
 
 ## Adding a source
 

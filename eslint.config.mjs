@@ -30,5 +30,7 @@ export default defineConfig([
     "playwright-report/**",
     "test-results/**",
     "coverage/**",
+    "figma-plugin/dist/**",
+    "public/figma-plugin/**",
   ]),
 ]);

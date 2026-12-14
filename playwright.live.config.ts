@@ -10,6 +10,8 @@ export default defineConfig({
   testDir: "tests/live",
   workers: 1,
   timeout: 120_000,
+  // Real network round trips to a hosted project: imports chain several of them.
+  expect: { timeout: 20_000 },
   reporter: "list",
   use: { baseURL: `http://localhost:${PORT}`, ...devices["Desktop Chrome"] },
   webServer: {

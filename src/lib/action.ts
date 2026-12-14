@@ -20,3 +20,18 @@ export async function runAction(work: () => Promise<ActionState | void>): Promis
     return { error: toPublicError(error).message };
   }
 }
+
+/** For actions that return data instead of form status: expected failures come back as `error`. */
+export async function runQuery<T>(
+  work: () => Promise<T>,
+): Promise<{ data: T } | { error: string }> {
+  try {
+    return { data: await work() };
+  } catch (error) {
+    unstable_rethrow(error);
+    if (!(error instanceof AppError) || error.code === "internal") {
+      logError("query.failed", { error, cause: error instanceof Error ? error.cause : undefined });
+    }
+    return { error: toPublicError(error).message };
+  }
+}

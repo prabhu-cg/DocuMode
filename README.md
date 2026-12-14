@@ -2,8 +2,8 @@
 
 Turns design-system source files into structured, editable documentation. _Working product name._
 
-**Status:** marketing website, accounts and workspaces are built. Importing and everything after it
-is not. Product facts are in [PRODUCT.md](PRODUCT.md). `/foundation` shows a UI reference sheet (not served in production).
+**Status:** website, accounts, workspaces and the core product (Figma plugin import, review, generation,
+editing, publishing, export) are built. See [docs/phase-2.md](docs/phase-2.md). Product facts are in [PRODUCT.md](PRODUCT.md). `/foundation` shows a UI reference sheet (not served in production).
 
 ## Requirements
 
@@ -22,14 +22,15 @@ npm run dev
 
 ## Scripts
 
-| Command             | What it does                                                   |
-| ------------------- | -------------------------------------------------------------- |
-| `npm run dev`       | Development server                                             |
-| `npm run check`     | Format check, lint, typecheck, unit and database tests, build  |
-| `npm test`          | Vitest: unit tests and migration/RLS tests                     |
-| `npm run test:e2e`  | Playwright against a production build, on port 3100            |
-| `npm run test:live` | Two-account isolation test against the project in `.env.local` |
-| `npm run format`    | Apply Prettier                                                 |
+| Command                | What it does                                                   |
+| ---------------------- | -------------------------------------------------------------- |
+| `npm run dev`          | Development server                                             |
+| `npm run check`        | Format check, lint, typecheck, unit and database tests, build  |
+| `npm test`             | Vitest: unit tests and migration/RLS tests                     |
+| `npm run test:e2e`     | Playwright against a production build, on port 3100            |
+| `npm run test:live`    | Two-account isolation test against the project in `.env.local` |
+| `npm run format`       | Apply Prettier                                                 |
+| `npm run plugin:build` | Bundle the Figma plugin into `figma-plugin/dist` and `public/` |
 
 First e2e run: `npx playwright install chromium`.
 
@@ -114,6 +115,7 @@ npx supabase db reset
 
 ## Documentation
 
+- [Phase 2: the core product](docs/phase-2.md)
 - [Architecture](docs/architecture.md)
 - [Database schema](docs/database-schema.md)
 - [Brand implementation](docs/brand-implementation.md)

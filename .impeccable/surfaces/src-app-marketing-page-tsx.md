@@ -17,11 +17,11 @@ THESIS: Watch one component become documentation, with source, record and writin
 OWN-WORLD: Approved Butter system: desk and paper, hairlines, one amber primary, ochre second headline line, Newsreader headlines, a charcoal laptop that is the only resting object with a shadow.
 STORY: Documentation drifts and loses authorship; DocuMode reads, records, keeps your writing; join the waitlist.
 FIRST VIEWPORT: Centred two-tone headline, lead, Get started (primary) and Explore features, the laptop's top edge rising across the desk and paper split.
-FORM: seed: none (pinned). "Which parts of Ordo should the DocuMode home page borrow?" -> "Centred two-tone hero, Laptop product shot, Visual feature rows, FAQ and centred close". Signature motion: pinned laptop whose screen advances Read, Record, Write, Import again with scroll. Unanswered, taken as recommended: scroll story; ledger inside the laptop.
+FORM: seed: none (pinned). "Which parts of Ordo should the DocuMode home page borrow?" -> "Centred two-tone hero, Laptop product shot, Visual feature rows, FAQ and centred close". Signature motion: pinned laptop whose screen advances Read, Record, Write, Import again with scroll. Unanswered, taken as recommended: scroll story. Updated 15 December 2026 at the product owner's request: the laptop is MacBook-shaped and its screen shows real screenshots of the working app (made-up sample data, labelled) instead of the illustrated ledger; the lid opens on load.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Resting states
 
 Phones, short windows and reduced motion do not pin: they rest on "Write", with "Import again" one
-tap away. Without JavaScript the post-import state shows. Motion also includes FAQ height and the
-changed row's tint, beyond transform, opacity and clip-path.
+tap away. Without JavaScript the post-import state shows. Motion also includes FAQ height, the lid's
+perspective rotation, a bounded blur as the screen wakes, and clip-path curtains between screenshots.

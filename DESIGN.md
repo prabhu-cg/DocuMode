@@ -222,7 +222,7 @@ A warm, near-monochrome set of whites, creams and charcoals with a single amber.
 
 ### Themes
 
-Light and dark (warm charcoal) are both defined in `src/styles/tokens.css` under `.light` and `.dark`. The frontmatter holds the light values; dark values are in `.impeccable/design.json`. The application renders light and has no toggle.
+Light and dark (warm charcoal) are both defined in `src/styles/tokens.css` under `.light` and `.dark`. The frontmatter holds the light values; dark values are in `.impeccable/design.json`. The application has a toggle (see Theme toggle); the default is light, and the choice is kept in a cookie so the server renders the right theme with no flash. The marketing site follows the same saved choice.
 
 ### Named Rules
 
@@ -266,8 +266,8 @@ A 4px spacing grid with named steps for gutters, control heights, section paddin
 
 - **Marketing:** centred container of 72rem with 16px gutters, 32px from 1024px. Full-width bands alternate desk and paper, each separated by a hairline, with 64px vertical padding and 80px from 640px. The header is 64px and sticky.
 - **Marketing composition:** left-aligned section headings; two-part splits (2:3 on feature groups and the questions list; equal halves, alternating sides, on the home feature rows from 1024px); lists as ruled rows with aligned columns; sequences and plans as ruled columns.
-- **Home opening:** a centred desk hero, then the laptop (up to 60rem wide from 1024px) across a hard split, desk for the top 9rem and paper below.
-- **Application:** 64px desk header, 288px sidebar from 1024px (stacked above content below that), content area up to 87.5rem with 40px vertical padding, and page content held to the 48rem prose measure. A page header sits 32px above its content; stacked cards sit 24px apart.
+- **Home opening:** a centred desk hero, then the laptop (up to 52rem wide from 1024px, and never taller than the window allows) across a hard split, desk for the top 9rem and paper below.
+- **Application:** a 240px desk sidebar the full height of the window from 1024px (stacked above the content below that), holding the logo and tagline, the workspace dropdown, a "New design system" outline pill, and 36px pill navigation rows with a drawn icon, in groups divided by hairlines (Dashboard; Design systems and Members; Profile). Beside it, a sticky 56px paper bar with the page's name on the left and, on the right, a "Quick actions" dropdown, the theme toggle and the account menu. The content area is up to 87.5rem, centred beside the sidebar, with 32px vertical padding; form and settings pages hold themselves to the 48rem prose measure. This follows the product owner's other app, Ordo. A page header sits 32px above its content; stacked cards sit 24px apart.
 - **Signed-out screens:** one card up to 24rem, centred on desk beneath the wordmark.
 - **Breakpoints:** 640, 768, 1024, 1280 and 1536px. Columns collapse to one below 768px (home feature rows below 1024px); the full marketing navigation appears from 1024px.
 
@@ -297,7 +297,7 @@ The marketing header is the one translucent surface: paper at 90% with a backdro
 
 Radius follows the role of the object: pills for buttons, badges, navigation items and segmented controls; 8px for inputs, selects, textareas, gap boxes and preview frames; about 11px for menus; 20px for cards, dialogs and large previews; about 5px for swatches and small focus targets.
 
-The home laptop has a 20px-cornered lid with a square bottom edge, an 8px screen, and a base 40px wider on each side with 20px lower corners and a shallow thumb recess. Below 1024px it is a plain 20px panel with a hairline.
+The home laptop is MacBook-shaped: a 20px-cornered lid with a square bottom edge, a thin bezel (10px at the sides, 16px at the top, with a small camera dot), a 5px-cornered screen in the 16:10 ratio of the captures, and a base 5% wider on each side with 20px lower corners, a hairline lip and a shallow thumb recess. There is no notch, no menu bar and no brand mark on it. Below 1024px it is a plain 20px panel with a hairline.
 
 Rules are 1px. A 2px strong hairline opens a numbered step, and a plan column when plans are stacked. A dashed border means something is absent.
 
@@ -334,13 +334,25 @@ Pill items with 12px by 8px padding; the current item is butter with semibold oc
 
 Only destructive actions interrupt. Paper body with a serif title, desk footer with right-aligned actions, 20px corners, raised shadow over the scrim, up to 28rem wide.
 
-### Truth ledger
+### Laptop screen and scroll story
 
-The signature element of the marketing site: a table of facts under three aligned columns, "The file said", "DocuMode holds" and "You wrote", shown on the laptop screen. The authored column sits on desk. A missing fact is a dashed box with grey text saying why; a value not yet reached reads "Not recorded yet" or "Nothing written yet". Four small pill buttons, "Read", "Record", "Write" and "Import again", choose the state; the pressed one is butter. At "Import again", changed source and record cells tint `warning-soft` over 500ms, the changed record gains a "To review" badge, and authored text stays put with a "Kept" badge. Both states of a cell share one grid area, so the screen does not change size. Below 768px each fact stacks and every value carries its column name. A caption states that it is a preview with made-up data and that importing is not built.
+The signature element of the marketing site, and its only product evidence: the laptop screen shows four **real screenshots of the working app**, not an illustration. The data in them is a made-up "Sample design system" and the caption beneath says so. The four screens are the story's steps, "Read" (the import review, with "Nothing has been changed yet."), "Record" (a component with the facts the file could not give left saying so), "Write" (the editor, with one block marked "Written by you" among extracted and suggested ones) and "Import again" (the review of a changed file, with what is added, changed and removed). How they were made is in `docs/marketing-screenshots.md`.
 
-### Scroll story
+A **highlight ring** (2px `primary-text` border, 8px radius, no fill, no glow) marks the part of each screen the caption is about, with an amber pill label beside it (above, below or inside the ring, wherever it hides least). Its position is measured from the capture, not drawn by eye, and stored in `src/content/marketing-screens.json`.
 
-Marketing home only. From 1024px wide and 704px tall, with motion allowed, the laptop sticks in the viewport over a 320vh track and scrolling advances the four ledger states; the buttons scroll to the matching position. A one-line caption in lead size follows the state. Otherwise it is unpinned and the buttons switch states directly, starting at "Write". Without scripting the buttons are removed and the state after the second import is shown.
+Under the laptop, a pill-shaped segmented control with the four steps; one `accent` pill glides to the chosen step. A one-line caption in lead size follows the state. Marketing home only. From 1024px wide and 704px tall, with motion allowed, the laptop sticks in the viewport over a 320vh track and scrolling advances the steps; the buttons scroll to the matching position. Otherwise it is unpinned and the buttons switch screens directly, starting at "Write". Without scripting the buttons are removed and the "Import again" screen is shown.
+
+### Example design system
+
+A read-only tour under the application's own frame. It opens with a pale `info-soft` note saying it is read-only (and offering "Start your own"), then the name, tabs (Overview, Components, Tokens, Documentation, Published site) and the page. The overview is a main column (what you are looking at, four counts taken from the sample itself, and a numbered tour, because the order of the steps carries meaning) beside a sticky card with the one filled primary, "Create your design system". Nothing on any of its pages is a form, an input or a control that changes data.
+
+### Menus
+
+Dropdowns (the workspace switcher, Quick actions, the account menu) are paper popovers with a hairline, an 11px radius and the raised shadow, because they leave the page plane. Rows are 11px-radius, and **the filled `muted` row is the only hover and keyboard highlight**: no ring, border or outline on top of it, because the menu moves focus to the row under the pointer and a focus ring there would draw a second border round the same thing. The current workspace carries a drawn check. Quick actions rows have a 32px `primary-soft` icon tile, a semibold title and a one-line description in grey; what is offered depends on the person's role and on the design system they are looking at (or, elsewhere, the one they used last). The workspace dropdown also offers "New workspace", which opens a small dialog.
+
+### Theme toggle
+
+An icon-only ghost button in the top bar (a moon in light, a sun in dark). It switches at once and keeps the choice in a cookie.
 
 ### Questions list
 
@@ -348,20 +360,20 @@ Native disclosures as hairline-ruled rows: a 16px semibold question, a 16px draw
 
 ### Product previews
 
-Illustrations are built in markup from the real tokens, not as screenshots, in 20px hairline frames. The page says nearby that they use made-up data and what is planned: the home feature rows carry a status badge beside each preview, and the laptop and documentation page have captions.
+The home feature rows and the documentation page use illustrations built in markup from the real tokens, in 20px hairline frames. The page says nearby that they use made-up data and what is planned: the feature rows carry a status badge beside each preview. The laptop is the exception: it shows real screenshots (see above).
 
 ### Wordmark
 
-The name typeset in bold DM Sans. There is no logo, mark or favicon.
+The supplied logo (`public/brand/documode-logo.svg`: a yellow pill with a white circle holding a document-and-pencil mark) at 28px high, beside the name typeset in bold DM Sans. The logo is decorative where the name is beside it. It is also the favicon (`src/app/icon.svg`). It is never redrawn or recoloured.
 
 ### Motion
 
-Motion is limited to state feedback; reduced-motion preference collapses all transitions and animations.
+Motion is limited to state feedback; reduced-motion preference collapses all transitions and animations. For the laptop that means no rotation, wipe or scale: the lid, the screenshots and the ring change by opacity only (250–300ms, deliberately exempted from the global collapse of durations, so the new screen can still be told from the old) and the story is not pinned.
 
 **The Marketing Story Exception.** Marketing site only, and only these three:
 
-- **One hero entrance** on load: headline lines and the text block rise and unclip (800ms; delays 0, 90 and 200ms) and the laptop lifts into place (1100ms after 260ms).
-- **One pinned scroll story**: record and authored values wipe in (450ms, clip 600ms, 60ms per row) and other states cross-fade (250ms).
+- **One hero entrance** on load: headline lines and the text block rise and unclip (800ms; delays 0, 90 and 200ms), then the laptop **opens**: seen from the front, the lid rises about its bottom edge from lying toward the viewer to upright (1100ms after 200ms, from 68° in 3600px perspective, on an ease-in-out curve rather than the page's usual ease-out-expo, which would finish the swing in 200ms), the screen wakes from dark and soft to sharp (700ms from 850ms; blur is limited to the screen and runs once), and the first highlight ring arrives (from 1750ms), after which the step control and caption fade in (500ms from 900ms), so the step settling after the page starts is never seen as a slide. Below 1024px the screenshot simply rises into place.
+- **One pinned scroll story**: the next screenshot is drawn across the last like a curtain from the left (750ms clip-path ease-out-expo) and withdrawn the same way when scrolling back; the ring re-arrives on the new screen about 420ms later (520ms, from 3.5% larger); the step control's pill glides (450ms). The ring and curtain are the only things that move between steps.
 - **Questions open and close** (300ms, chevron included) where the browser supports it; elsewhere they toggle.
 
 Arrivals use `ease-out-expo`; departures are short linear fades. All run only when motion is allowed. Application screens keep state feedback only.

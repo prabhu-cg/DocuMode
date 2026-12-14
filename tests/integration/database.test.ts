@@ -18,6 +18,7 @@ const TABLES = [
   "import_snapshots",
   "profiles",
   "publications",
+  "source_relationships",
   "sources",
   "subscriptions",
   "tokens",

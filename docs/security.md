@@ -127,3 +127,24 @@ the server only, and never stored in `sources.config`. Design this with the firs
 
 Penetration testing, dependency update automation, backups and recovery, data-retention and
 privacy policy, account deletion, incident response.
+
+## Phase 2 surfaces
+
+- **Uploaded exports** go straight to the private `imports` bucket through a one-time signed URL
+  whose path the server chose. The server accepts a path only if it is inside the design system's own
+  folder and named like a file it issued, then parses it with a strict schema (unknown keys rejected,
+  every list and string bounded). Errors name fields, never values. A rejected upload is deleted.
+- **Imported content is untrusted.** It is stored as data and rendered by our own components. There is
+  no raw HTML block type, links are https only with no embedded credentials, and `react/no-danger`
+  stays an error. Preview images are PNGs checked by signature and size.
+- **Images** (previews and uploaded Image blocks) are served only after an access check, from a private
+  bucket, only when marked clean, with `nosniff` and `default-src 'none'; sandbox`.
+- **Public sites** read one published row by exact address through the service role and render only
+  its stored, re-validated snapshot. The snapshot holds no workspace, member or user data (a test
+  asserts that), and only images the pages reference can be fetched from a public address.
+- **Privileged writes** (`apply_import`) are callable by the service role only and are reached only
+  after the server has checked the caller's role, the plan limits and the shape of every payload.
+- **Concurrency.** Saving a page is refused if its version moved; applying an import is one
+  transaction; two confirms of one job cannot both claim it.
+- **Not covered yet:** malware scanning of images, per-user limits on the number of workspaces, and a
+  database-level cap matching the design-system allowance.

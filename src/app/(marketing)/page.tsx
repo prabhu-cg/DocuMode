@@ -55,7 +55,8 @@ const CAPABILITY_GROUPS: readonly { title: string; items: readonly string[] }[] 
 const SHOWCASE = [
   {
     title: "Start from a link",
-    detail: "Paste a Figma file link. What is read is listed, and so is what could not be.",
+    detail:
+      "Export your Figma file with the DocuMode plugin. What is read is listed, and so is what could not be.",
     status: "planned",
     Preview: LinkImportPreview,
   },
@@ -74,7 +75,7 @@ const SHOWCASE = [
 ] as const;
 
 const STEPS = [
-  ["Import your design system", "Paste a link to the file."],
+  ["Import your design system", "Export it with the Figma plugin and upload the file."],
   ["Review what was extracted", "Check components, tokens and the gaps."],
   ["Generate documentation", "Get a structured first draft."],
   ["Edit and refine", "Add guidance and reorganise."],
@@ -110,8 +111,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
               </Button>
             </div>
             <p className="mt-3 text-body text-muted-foreground">
-              In early development. Workspaces and team access are built but not yet open to the
-              public; importing is next.
+              In early development. The app below is working, but not yet open to the public. Join
+              the waitlist to be told when it is.
             </p>
           </div>
         </div>

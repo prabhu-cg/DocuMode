@@ -232,6 +232,7 @@ export type Database = {
       }
       component_variants: {
         Row: {
+          size: NonNullable<Json> | null
           component_id: string
           created_at: string
           external_id: string
@@ -245,6 +246,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          size?: NonNullable<Json> | null
           component_id: string
           created_at?: string
           external_id: string
@@ -257,6 +259,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          size?: NonNullable<Json> | null
           component_id?: string
           created_at?: string
           external_id?: string
@@ -280,6 +283,10 @@ export type Database = {
       }
       components: {
         Row: {
+          size: NonNullable<Json> | null
+          preview_external_id: string | null
+          links: NonNullable<Json> | null
+          content_hash: string | null
           created_at: string
           description: string | null
           design_system_id: string
@@ -298,6 +305,10 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          size?: NonNullable<Json> | null
+          preview_external_id?: string | null
+          links?: NonNullable<Json> | null
+          content_hash?: string | null
           created_at?: string
           description?: string | null
           design_system_id: string
@@ -315,6 +326,10 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          size?: NonNullable<Json> | null
+          preview_external_id?: string | null
+          links?: NonNullable<Json> | null
+          content_hash?: string | null
           created_at?: string
           description?: string | null
           design_system_id?: string
@@ -364,6 +379,7 @@ export type Database = {
       }
       design_systems: {
         Row: {
+          template: string
           created_at: string
           created_by: string | null
           description: string | null
@@ -375,6 +391,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          template?: string
           created_at?: string
           created_by?: string | null
           description?: string | null
@@ -385,6 +402,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          template?: string
           created_at?: string
           created_by?: string | null
           description?: string | null
@@ -413,6 +431,8 @@ export type Database = {
       }
       doc_blocks: {
         Row: {
+          basis: string
+          generation_key: string | null
           content: NonNullable<Json>
           created_at: string
           edited_at: string | null
@@ -426,6 +446,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          basis?: string
+          generation_key?: string | null
           content?: NonNullable<Json>
           created_at?: string
           edited_at?: string | null
@@ -438,6 +460,8 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          basis?: string
+          generation_key?: string | null
           content?: NonNullable<Json>
           created_at?: string
           edited_at?: string | null
@@ -461,6 +485,7 @@ export type Database = {
       }
       doc_pages: {
         Row: {
+          generated_at: string | null
           component_id: string | null
           created_at: string
           design_system_id: string
@@ -475,6 +500,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          generated_at?: string | null
           component_id?: string | null
           created_at?: string
           design_system_id: string
@@ -488,6 +514,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          generated_at?: string | null
           component_id?: string | null
           created_at?: string
           design_system_id?: string
@@ -526,6 +553,7 @@ export type Database = {
       }
       import_jobs: {
         Row: {
+          summary: NonNullable<Json> | null
           attempts: number
           created_at: string
           error_code: string | null
@@ -543,6 +571,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          summary?: NonNullable<Json> | null
           attempts?: number
           created_at?: string
           error_code?: string | null
@@ -559,6 +588,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          summary?: NonNullable<Json> | null
           attempts?: number
           created_at?: string
           error_code?: string | null
@@ -686,6 +716,8 @@ export type Database = {
       }
       publications: {
         Row: {
+          content: NonNullable<Json> | null
+          template: string | null
           content_storage_path: string | null
           created_at: string
           design_system_id: string
@@ -701,6 +733,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          content?: NonNullable<Json> | null
+          template?: string | null
           content_storage_path?: string | null
           created_at?: string
           design_system_id: string
@@ -715,6 +749,8 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          content?: NonNullable<Json> | null
+          template?: string | null
           content_storage_path?: string | null
           created_at?: string
           design_system_id?: string
@@ -744,6 +780,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      source_relationships: {
+        Row: {
+          created_at: string
+          design_system_id: string
+          from_external_id: string
+          id: string
+          last_snapshot_id: string | null
+          source_id: string
+          to_external_id: string
+          type: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          design_system_id: string
+          from_external_id: string
+          id?: string
+          last_snapshot_id?: string | null
+          source_id: string
+          to_external_id: string
+          type: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          design_system_id?: string
+          from_external_id?: string
+          id?: string
+          last_snapshot_id?: string | null
+          source_id?: string
+          to_external_id?: string
+          type?: string
+          workspace_id?: string
+        }
+        Relationships: []
       }
       sources: {
         Row: {
@@ -837,6 +910,8 @@ export type Database = {
       }
       tokens: {
         Row: {
+          code_syntax: NonNullable<Json> | null
+          content_hash: string | null
           created_at: string
           description: string | null
           design_system_id: string
@@ -856,6 +931,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          code_syntax?: NonNullable<Json> | null
+          content_hash?: string | null
           created_at?: string
           description?: string | null
           design_system_id: string
@@ -874,6 +951,8 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          code_syntax?: NonNullable<Json> | null
+          content_hash?: string | null
           created_at?: string
           description?: string | null
           design_system_id?: string
@@ -1075,6 +1154,31 @@ export type Database = {
     }
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string }
+      apply_import: {
+        Args: {
+          p_assets: Json
+          p_components: Json
+          p_design_system_id: string
+          p_relationships: Json
+          p_snapshot_id: string
+          p_source_id: string
+          p_tokens: Json
+        }
+        Returns: Json
+      }
+      publish_documentation: {
+        Args: {
+          p_content: Json
+          p_design_system_id: string
+          p_slug: string
+          p_template: string
+        }
+        Returns: string
+      }
+      save_doc_blocks: {
+        Args: { p_blocks: Json; p_expected: string; p_page_id: string }
+        Returns: string
+      }
       consume_rate_limit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number }
         Returns: boolean
